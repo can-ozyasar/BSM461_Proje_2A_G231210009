@@ -1,491 +1,199 @@
 zaman,adim,bilesen,olcum,deger,birim,tekrar,aciklama
-2026-12-09T10:24:34,11,Z8,wm_kart_gonderilen_uretici,17515,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-09T10:24:34,11,Z8,wm_kart_kafka_kayit,17547,kayıt,1,tekrarlar dahil
-2026-12-09T10:24:38,11,Z8,wm_kart_kafka_tekrar,32,kayıt,1,
-2026-12-09T10:24:38,11,Z8,wm_kart_gec_gelen,2671,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-09T10:24:38,11,Z8,wm_kart_kapali_pencere_beklenen,9342,olay,1,2026-12-09 10:15:00 – 2026-12-09 10:20:00
-2026-12-09T10:24:38,11,Z8,wm_kart_kapali_pencere_sayilan,9342,olay,1,
-2026-12-09T10:24:38,11,Z8,wm_kart_sayima_girmeyen,0,olay,1,%0.00
-2026-12-09T10:24:38,11,Z8,wm_kart_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-09T10:32:46,11,Z8,wm_gec30_gonderilen_uretici,17489,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-09T10:32:46,11,Z8,wm_gec30_kafka_kayit,17523,kayıt,1,tekrarlar dahil
-2026-12-09T10:32:50,11,Z8,wm_gec30_kafka_tekrar,34,kayıt,1,
-2026-12-09T10:32:50,11,Z8,wm_gec30_gec_gelen,5266,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-09T10:32:50,11,Z8,wm_gec30_kapali_pencere_beklenen,9236,olay,1,2026-12-09 10:23:00 – 2026-12-09 10:28:00
-2026-12-09T10:32:50,11,Z8,wm_gec30_kapali_pencere_sayilan,9236,olay,1,
-2026-12-09T10:32:50,11,Z8,wm_gec30_sayima_girmeyen,0,olay,1,%0.00
-2026-12-09T10:32:50,11,Z8,wm_gec30_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-09T10:40:59,11,Z8,wm_kisa30_gonderilen_uretici,17560,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-09T10:40:59,11,Z8,wm_kisa30_kafka_kayit,17599,kayıt,1,tekrarlar dahil
-2026-12-09T10:41:02,11,Z8,wm_kisa30_kafka_tekrar,39,kayıt,1,
-2026-12-09T10:41:02,11,Z8,wm_kisa30_gec_gelen,5259,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-09T10:41:02,11,Z8,wm_kisa30_kapali_pencere_beklenen,14401,olay,1,2026-12-09 10:31:00 – 2026-12-09 10:38:00
-2026-12-09T10:41:02,11,Z8,wm_kisa30_kapali_pencere_sayilan,10334,olay,1,
-2026-12-09T10:41:02,11,Z8,wm_kisa30_sayima_girmeyen,4067,olay,1,%28.24
-2026-12-09T10:41:02,11,Z8,wm_kisa30_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-09T10:48:07,11,Z8,yeniden_baslatma_gonderilen_uretici,14567,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-09T10:48:07,11,Z8,yeniden_baslatma_kafka_kayit,14598,kayıt,1,tekrarlar dahil
-2026-12-09T10:48:10,11,Z8,yeniden_baslatma_kafka_tekrar,31,kayıt,1,
-2026-12-09T10:48:10,11,Z8,yeniden_baslatma_gec_gelen,2146,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-09T10:48:10,11,Z8,yeniden_baslatma_kapali_pencere_beklenen,7496,olay,1,2026-12-09 10:39:00 – 2026-12-09 10:44:00
-2026-12-09T10:48:10,11,Z8,yeniden_baslatma_kapali_pencere_sayilan,7496,olay,1,
-2026-12-09T10:48:10,11,Z8,yeniden_baslatma_sayima_girmeyen,0,olay,1,%0.00
-2026-12-09T10:48:10,11,Z8,yeniden_baslatma_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-09T10:53:30,11,Z8,kirilma_kafka_gonderilen_uretici,8721,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-09T10:53:30,11,Z8,kirilma_kafka_kafka_kayit,8739,kayıt,1,tekrarlar dahil
-2026-12-09T10:53:33,11,Z8,kirilma_kafka_kafka_tekrar,18,kayıt,1,
-2026-12-09T10:53:33,11,Z8,kirilma_kafka_gec_gelen,1278,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-09T10:53:33,11,Z8,kirilma_kafka_kapali_pencere_beklenen,605,olay,1,2026-12-09 10:47:00 – 2026-12-09 10:49:00
-2026-12-09T10:53:33,11,Z8,kirilma_kafka_kapali_pencere_sayilan,605,olay,1,
-2026-12-09T10:53:33,11,Z8,kirilma_kafka_sayima_girmeyen,0,olay,1,%0.00
-2026-12-09T10:53:33,11,Z8,kirilma_kafka_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-09T11:00:12,11,Z8,uyari_pencere_sayisi,13,pencere,1,sensor-101 için uyarı veren kayan pencere
-2026-12-09T11:00:12,11,Z8,uyari_gecikmesi_en_fazla,9.311,s,13,uyarının MongoDB'ye yazıldığı an − olayın Kafka'ya ulaştığı an; kart sınırı 120 s
-2026-12-09T11:16:17,14,Z11,tepe_50_uretici_gercek_hiz,48.9731,olay/s,1,istenen 50 olay/s
-2026-12-09T11:16:17,14,Z11,tepe_50_spark_isleme_hizi_en_yuksek,88.8,olay/s,1,"A2 sorgusu processedRowsPerSecond (4 çekirdek, local[*])"
-2026-12-09T11:16:17,14,Z11,tepe_50_yigin_suresi_en_uzun,10.078,s,1,tetik aralığı 10 s; > 10 s ise iş geride kalır
-2026-12-09T11:16:17,14,Z11,tepe_2000_uretici_gercek_hiz,1908.8725,olay/s,1,istenen 2000 olay/s
-2026-12-09T11:16:17,14,Z11,tepe_2000_spark_isleme_hizi_en_yuksek,6056.9,olay/s,1,"A2 sorgusu processedRowsPerSecond (4 çekirdek, local[*])"
-2026-12-09T11:16:17,14,Z11,tepe_2000_yigin_suresi_en_uzun,8.174,s,1,tetik aralığı 10 s; > 10 s ise iş geride kalır
-2026-12-09T11:16:17,14,Z11,tepe_6000_uretici_gercek_hiz,5402.608,olay/s,1,istenen 6000 olay/s
-2026-12-09T11:16:17,14,Z11,tepe_6000_spark_isleme_hizi_en_yuksek,13687.9,olay/s,1,"A2 sorgusu processedRowsPerSecond (4 çekirdek, local[*])"
-2026-12-09T11:16:17,14,Z11,tepe_6000_yigin_suresi_en_uzun,6.129,s,1,tetik aralığı 10 s; > 10 s ise iş geride kalır
-2026-12-09T11:16:17,14,Z11,kafka_1_bolum_uretici,397377.3,kayıt/s,1,"54.19 MB/s · kafka-producer-perf-test, acks=all, 143 B"
-2026-12-09T11:16:17,14,Z11,kafka_1_bolum_tuketici,408830.7441,kayıt/s,1,55.7545 MB/s · kafka-consumer-perf-test
-2026-12-09T11:23:26,3,ortam,donanim,"4 çekirdek, 15.7 GB RAM (kapsayıcının gördüğü)",-,1,
-2026-12-09T11:23:26,3,ortam,cekirdek,4,çekirdek,1,Spark local[*] bu kadar görev çalıştırır
-2026-12-09T11:23:33,3,Z1,ham_json_toplam,430650031,bayt,1,"14 dosya, s3://ham/iot/"
-2026-12-09T11:23:33,3,Z1,ham_satir,3000000,satır,1,
-2026-12-09T11:23:33,4,Z1,olay_basi_json,142.8423,bayt/olay,1,UTF-8 JSON satırı + satır sonu (ortalama)
-2026-12-09T11:23:36,6,Z10,eksik_sensor_id,578,kayıt,1,
-2026-12-09T11:23:36,6,Z10,eksik_bolge,621,kayıt,1,
-2026-12-09T11:23:36,6,Z10,eksik_sicaklik,594,kayıt,1,
-2026-12-09T11:23:36,6,Z10,eksik_nem,608,kayıt,1,
-2026-12-09T11:23:36,6,Z10,eksik_titresim,591,kayıt,1,
-2026-12-09T11:23:36,6,Z10,bos_sensor_id,584,kayıt,1,
-2026-12-09T11:23:36,6,Z10,bos_bolge,619,kayıt,1,
-2026-12-09T11:23:36,6,Z10,bos_sicaklik,628,kayıt,1,
-2026-12-09T11:23:36,6,Z10,bos_nem,584,kayıt,1,
-2026-12-09T11:23:36,6,Z10,bos_titresim,604,kayıt,1,
-2026-12-09T11:23:36,6,Z10,eksik_alanli_kayit,2992,kayıt,1,%0.100
-2026-12-09T11:23:36,6,Z10,bos_degerli_kayit,3019,kayıt,1,%0.101
-2026-12-09T11:23:43,6,Z10,tekrar_eden_satir,6078,satır,1,birebir aynı JSON satırı (fazla kopya sayısı)
-2026-12-09T11:23:43,6,Z10,temiz_olmayan_toplam,12089,kayıt,1,eksik + boş + tekrar
-2026-12-09T11:23:57,3,veri,farkli_sensor,200,sensör,1,
-2026-12-09T11:23:57,3,veri,zaman_araligi,2026-11-25 00:00:00.339000 → 2026-12-08 23:59:59.987000,-,1,
-2026-12-09T11:23:57,3,veri,sicaklik_yuzdelik_0_1_50_99_99.9_100,4.19 / 7.76 / 21.69 / 35.95 / 56.73 / 75.97,-,1,
-2026-12-09T11:23:57,3,veri,nem_yuzdelik_0_1_50_99_99.9_100,31.6 / 39.9 / 50.5 / 67.5 / 69.9 / 74.9,-,1,
-2026-12-09T11:23:57,3,veri,titresim_yuzdelik_0_1_50_99_99.9_100,0.0 / 0.084 / 0.2 / 0.326 / 3.363 / 4.0,-,1,
-2026-12-09T11:24:00,3,Z3,sensor_id_en_buyuk_pay,0.5268,%,1,en büyük 15803 · en küçük 1162 · ortalama 14925 olay
-2026-12-09T11:24:03,3,Z3,bolge_en_buyuk_pay,14.5395,%,1,en büyük 436186 · en küçük 1240 · ortalama 375000 olay
-2026-12-09T11:24:03,4,Z1,gunluk_olay,5184000000,olay/gün,1,60000 olay/s × 86.400 (kart)
-2026-12-09T11:24:03,4,Z1,gunluk_ham_json,740.4947,GB/gün (10^9),1,
-2026-12-09T11:24:03,4,Z1,saklanan_ham_json,22214.8418,GB (10^9),1,"× 30 gün saklama, 1 kopya"
-2026-12-09T11:24:03,4,Z1,tepe_hiz,120000,olay/s,1,× 2 tepe çarpanı
-2026-12-09T11:24:03,4,Z1,tepe_giris_bant,17.1411,MB/s,1,
-2026-12-09T11:24:03,4,Z1,saklanan_ham_json_10x,222148.4181,GB (10^9),1,
-2026-12-09T11:24:03,4,Z1,saklanan_ham_json_100x,2221484.1805,GB (10^9),1,
-2026-12-09T11:24:20,6,Z2,json_okuma_sema_cikarimli,9.0664,s,1,spark.read.json (tek tur)
-2026-12-09T11:24:20,6,Z2,json_okuma_elle_sema,1.6198,s,1,spark.read.schema(SEMA).json (tek tur)
-2026-12-09T11:24:20,6,Z2,json_boyut,430650031,bayt,1,14 dosya
-2026-12-09T11:24:31,6,Z2,sorgu_json,2.2962,s,3,"ortanca; en iyi 2.26 s; tümü [2.26, 2.3, 2.55]"
-2026-12-09T11:24:43,6,Z2,parquet_snappy_boyut,42154798,bayt,1,14 dosya
-2026-12-09T11:24:43,6,Z2,parquet_snappy_yazma,9.5957,s,1,JSON okuma + dönüştürme dahil (tek tur)
-2026-12-09T11:24:43,6,Z2,sorgu_parquet_snappy,0.5902,s,3,ortanca; en iyi 0.59 s
-2026-12-09T11:24:43,6,Z2,json_parquet_oran_snappy,10.2159,kat,1,JSON boyutu ÷ Parquet boyutu
-2026-12-09T11:24:52,6,Z2,parquet_zstd_boyut,36609666,bayt,1,14 dosya
-2026-12-09T11:24:52,6,Z2,parquet_zstd_yazma,7.5426,s,1,JSON okuma + dönüştürme dahil (tek tur)
-2026-12-09T11:24:52,6,Z2,sorgu_parquet_zstd,0.433,s,3,ortanca; en iyi 0.39 s
-2026-12-09T11:24:52,6,Z2,json_parquet_oran_zstd,11.7633,kat,1,JSON boyutu ÷ Parquet boyutu
-2026-12-09T11:25:02,6,Z2,parquet_gzip_boyut,36516616,bayt,1,14 dosya
-2026-12-09T11:25:02,6,Z2,parquet_gzip_yazma,7.3741,s,1,JSON okuma + dönüştürme dahil (tek tur)
-2026-12-09T11:25:02,6,Z2,sorgu_parquet_gzip,0.4362,s,3,ortanca; en iyi 0.40 s
-2026-12-09T11:25:02,6,Z2,json_parquet_oran_gzip,11.7933,kat,1,JSON boyutu ÷ Parquet boyutu
-2026-12-09T11:25:52,6,Z2,parquet_tum_sutun_tarama,8.2877,s,3,SELECT * (zstd)
-2026-12-09T11:25:52,6,Z2,parquet_3_sutun_tarama,4.2636,s,3,3 sütun (zstd)
-2026-12-09T11:26:15,6,Z4,duzen_bolumsuz_dosya_sayisi,5,dosya,1,
-2026-12-09T11:26:15,6,Z4,duzen_bolumsuz_ort_dosya,7.0598,MB,1,
-2026-12-09T11:26:16,6,Z4,duzen_bolumsuz_tek_gun_sorgu,0.3219,s,3,tarih = 2026-12-08; en iyi 0.27 s
-2026-12-09T11:26:16,6,Z4,duzen_tarih_dosya_sayisi,14,dosya,1,
-2026-12-09T11:26:16,6,Z4,duzen_tarih_ort_dosya,2.615,MB,1,
-2026-12-09T11:26:17,6,Z4,duzen_tarih_tek_gun_sorgu,0.2846,s,3,tarih = 2026-12-08; en iyi 0.20 s
-2026-12-09T11:26:18,6,Z4,duzen_tarih_tek_dosya_dosya_sayisi,14,dosya,1,
-2026-12-09T11:26:18,6,Z4,duzen_tarih_tek_dosya_ort_dosya,2.6151,MB,1,
-2026-12-09T11:26:18,6,Z4,duzen_tarih_tek_dosya_tek_gun_sorgu,0.177,s,3,tarih = 2026-12-08; en iyi 0.16 s
-2026-12-09T11:26:41,7,Z3,sensor_id_farkli_deger,200,değer,1,
-2026-12-09T11:26:41,7,Z3,sensor_id_en_buyuk_pay,0.5269,%,1,
-2026-12-09T11:26:41,7,Z3,sensor_id_en_dolu_bolum_ort_orani,1.3286,kat,1,hash mod 8; dolu bölüm 8/8
-2026-12-09T11:26:42,7,Z3,bolge_farkli_deger,7,değer,1,
-2026-12-09T11:26:42,7,Z3,bolge_en_buyuk_pay,14.5452,%,1,
-2026-12-09T11:26:42,7,Z3,bolge_en_dolu_bolum_ort_orani,3.4328,kat,1,"hash mod 8; dolu bölüm 4/8 · SICAK NOKTA (>1,5)"
-2026-12-09T11:26:43,7,Z3,tarih_farkli_deger,14,değer,1,
-2026-12-09T11:26:43,7,Z3,tarih_en_buyuk_pay,7.1437,%,1,
-2026-12-09T11:26:43,7,Z3,tarih_en_dolu_bolum_ort_orani,2.2857,kat,1,"hash mod 8; dolu bölüm 6/8 · SICAK NOKTA (>1,5)"
-2026-12-09T11:26:44,7,Z3,saat_farkli_deger,24,değer,1,
-2026-12-09T11:26:44,7,Z3,saat_en_buyuk_pay,4.1983,%,1,
-2026-12-09T11:26:44,7,Z3,saat_en_dolu_bolum_ort_orani,1.6643,kat,1,"hash mod 8; dolu bölüm 7/8 · SICAK NOKTA (>1,5)"
-2026-12-09T11:26:45,7,Z3,bolge_tuzlama_once,3.4328,kat,1,en dolu ÷ ortalama
-2026-12-09T11:26:45,7,Z3,bolge_tuzlama_sonra,1.6172,kat,1,anahtar = bolge#(hash(sensor_id) mod 8)
-2026-12-09T11:26:57,7,Z3,bolge_ortanca_sure_tuzsuz,1.1148,s,3,en iyi 1.09 s
-2026-12-09T11:26:57,7,Z3,bolge_ortanca_sure_tuzlu,1.4119,s,3,en iyi 1.38 s
-2026-12-09T11:27:06,7,Z3,tekrar_olay,6073,olay,1,bütün alanları aynı olan fazla kopya
-2026-12-09T11:27:06,7,Z3,ayni_anahtar_farkli_olcum,33,olay,1,"(sensor_id, olay_zamani) aynı ama ölçüm farklı — yalnızca bu ikiliyle ayıklasaydık silinecek GERÇEK olay"
-2026-12-09T11:27:06,7,Z3,tekrarsiz_sayim_sapmasi,0.203,%,1,tekrar ayıklanmasa olay sayısı bu kadar fazla çıkardı
-2026-12-09T11:27:53,8,Z10,karantina_kayit,1162,kayıt,1,%0.039 · s3://tablolar/iot_karantina
-2026-12-09T11:27:53,8,Z10,bolge_duzeltilen,1240,kayıt,1,bolge boyut tablosundan dolduruldu
-2026-12-09T11:27:53,8,Z10,tekrar_ayiklanan,6076,kayıt,1,dropDuplicates(bütün alanlar)
-2026-12-09T11:27:53,8,Z10,temiz_kayit,2992762,kayıt,1,
-2026-12-09T11:27:53,8,Z4,delta_dosya_sayisi,42,dosya,1,s3://tablolar/iot (gün başına 1 dosya)
-2026-12-09T11:27:53,8,Z4,delta_ort_dosya,2.3762,MB,1,
-2026-12-09T11:27:53,8,Z5,temizle_yaz_sure,22.5554,s,1,JSON oku + temizle + Delta yaz (tek tur)
-2026-12-09T11:27:55,8,Z10,karantina_sensor_id_yok,1162,kayıt,1,
-2026-12-09T11:28:09,8,Z10,anomali_TX-200_saat13,532,olay,1,T2 en yoğun model×saat
-2026-12-09T11:28:09,8,Z10,anomali_TX-200_saat16,520,olay,1,T2 en yoğun model×saat
-2026-12-09T11:28:09,8,Z10,anomali_TX-200_saat14,510,olay,1,T2 en yoğun model×saat
-2026-12-09T11:28:09,8,Z10,anomali_toplam,12189,olay,1,titresim > 1.0
-2026-12-09T11:28:09,8,Z10,kayip_sensor-182,30.75,%,1,"model SN-10, 10627 olay"
-2026-12-09T11:28:09,8,Z10,kayip_sensor-078,30.59,%,1,"model KM-5, 10652 olay"
-2026-12-09T11:28:09,8,Z10,kayip_sensor-156,30.43,%,1,"model TX-200, 10676 olay"
-2026-12-09T11:28:09,8,Z10,kayip_sensor-195,30.39,%,1,"model KM-5, 10682 olay"
-2026-12-09T11:28:09,8,Z10,kayip_sensor-117,30.3,%,1,"model KM-5, 10696 olay"
-2026-12-09T11:28:09,8,Z10,gunluk_genlik_Akdeniz,8.04,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 24.81, max 32.85)"
-2026-12-09T11:28:09,8,Z10,gunluk_genlik_Doğu_Anadolu,7.98,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 8.11, max 16.09)"
-2026-12-09T11:28:09,8,Z10,gunluk_genlik_Ege,8.0,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 22.05, max 30.05)"
-2026-12-09T11:28:09,8,Z10,gunluk_genlik_Güneydoğu,8.0,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 27.45, max 35.45)"
-2026-12-09T11:28:09,8,Z10,gunluk_genlik_Karadeniz,7.99,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 11.18, max 19.17)"
-2026-12-09T11:28:09,8,Z10,gunluk_genlik_Marmara,8.02,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 16.6, max 24.62)"
-2026-12-09T11:28:09,8,Z10,gunluk_genlik_İç_Anadolu,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 14.3, max 22.31)"
-2026-12-09T11:28:15,8,Z5,join_sortmerge_sure,1.0536,s,5,"SortMergeJoin, plan 8 Exchange; en iyi 0.91 s; tümü [1.14, 1.11, 1.05, 0.91, 0.92]"
-2026-12-09T11:28:21,8,Z5,join_broadcast_sure,0.8242,s,5,"BroadcastHashJoin, plan 6 Exchange; en iyi 0.80 s; tümü [0.82, 0.8, 0.92, 1.27, 0.82]"
-2026-12-09T11:28:28,8,Z5,tam_join_sortmerge_sure,1.5104,s,3,filtresiz join; en iyi 1.41 s
-2026-12-09T11:28:32,8,Z5,tam_join_broadcast_sure,0.918,s,3,filtresiz join; en iyi 0.82 s
-2026-12-09T11:29:02,10,Z7,delta_surum_once,3,sürüm,1,
-2026-12-09T11:29:02,10,Z7,delta_surum_sonra,4,sürüm,1,UPDATE supheli = true WHERE sicaklik > 70
-2026-12-09T11:29:02,10,Z7,supheli_yeni_surum,222,kayıt,1,
-2026-12-09T11:29:02,10,Z7,supheli_eski_surum_versionAsOf,0,kayıt,1,versionAsOf 3
-2026-12-09T11:29:02,10,Z7,eski_surum_satir,2992762,satır,1,
-2026-12-09T11:32:01,9,Z6,mongo_sensor_gunluk_belge,2800,belge,1,"upsert: 0 yeni, 33 güncellenen"
-2026-12-09T11:32:01,9,Z6,mongo_sensor_belge,200,belge,1,
-2026-12-09T11:32:01,9,Z6,mongo_sensor_ort_belge,1445,bayt,1,16 MiB sınırının çok altında
-2026-12-09T11:32:03,9,Z6,E1_sensor_karti_p50,0.2699,ms,1000,
-2026-12-09T11:32:03,9,Z6,E1_sensor_karti_p99,0.4934,ms,1000,senaryo sınırı p99 ≤ 200 ms
-2026-12-09T11:32:03,9,Z6,E2_bolge_gun_top10_p50,0.3632,ms,1000,
-2026-12-09T11:32:03,9,Z6,E2_bolge_gun_top10_p99,0.6815,ms,1000,senaryo sınırı p99 ≤ 200 ms
-2026-12-09T11:32:04,9,Z6,E2_indekssiz_p50,1.3919,ms,300,
-2026-12-09T11:32:04,9,Z6,E2_indekssiz_p99,2.0807,ms,300,senaryo sınırı p99 ≤ 200 ms
-2026-12-09T11:32:04,9,Z6,E2_plan_indeksli,LIMIT → FETCH → IXSCAN,-,1,
-2026-12-09T11:32:04,9,Z6,E2_plan_indekssiz,SORT → COLLSCAN,-,1,
-2026-12-09T11:32:04,9,Z6,uyari_belge,13,belge,1,akış işinin A1 uyarıları
-2026-12-09T11:32:04,9,Z6,E3_son_uyarilar_p50,0.2698,ms,1000,
-2026-12-09T11:32:04,9,Z6,E3_son_uyarilar_p99,0.5453,ms,1000,senaryo sınırı p99 ≤ 200 ms
-2026-12-09T15:17:03,3,ortam,donanim,"12 çekirdek, 1.9 GB RAM (kapsayıcının gördüğü)",-,1,
-2026-12-09T15:17:03,3,ortam,cekirdek,12,çekirdek,1,Spark local[*] bu kadar görev çalıştırır
-2026-12-09T15:17:16,3,Z1,ham_json_toplam,430650031,bayt,1,"14 dosya, s3://ham/iot/"
-2026-12-09T15:17:16,3,Z1,ham_satir,3000000,satır,1,
-2026-12-09T15:17:16,4,Z1,olay_basi_json,142.8423,bayt/olay,1,UTF-8 JSON satırı + satır sonu (ortalama)
-2026-12-09T15:17:22,6,Z10,eksik_sensor_id,578,kayıt,1,
-2026-12-09T15:17:22,6,Z10,eksik_bolge,621,kayıt,1,
-2026-12-09T15:17:22,6,Z10,eksik_sicaklik,594,kayıt,1,
-2026-12-09T15:17:22,6,Z10,eksik_nem,608,kayıt,1,
-2026-12-09T15:17:22,6,Z10,eksik_titresim,591,kayıt,1,
-2026-12-09T15:17:22,6,Z10,bos_sensor_id,584,kayıt,1,
-2026-12-09T15:17:22,6,Z10,bos_bolge,619,kayıt,1,
-2026-12-09T15:17:22,6,Z10,bos_sicaklik,628,kayıt,1,
-2026-12-09T15:17:22,6,Z10,bos_nem,584,kayıt,1,
-2026-12-09T15:17:22,6,Z10,bos_titresim,604,kayıt,1,
-2026-12-09T15:17:22,6,Z10,eksik_alanli_kayit,2992,kayıt,1,%0.100
-2026-12-09T15:17:22,6,Z10,bos_degerli_kayit,3019,kayıt,1,%0.101
-2026-12-09T15:20:31,6,Z10,tekrar_eden_satir,6078,satır,1,birebir aynı JSON satırı (fazla kopya sayısı)
-2026-12-09T15:20:31,6,Z10,temiz_olmayan_toplam,12089,kayıt,1,eksik + boş + tekrar
-2026-12-10T09:38:07,3,ortam,donanim,"12 çekirdek, 1.9 GB RAM (kapsayıcının gördüğü)",-,1,
-2026-12-10T09:38:07,3,ortam,cekirdek,12,çekirdek,1,Spark local[*] bu kadar görev çalıştırır
-2026-12-10T09:38:24,3,Z1,ham_json_toplam,430652291,bayt,1,"14 dosya, s3://ham/iot/"
-2026-12-10T09:38:24,3,Z1,ham_satir,3000000,satır,1,
-2026-12-10T09:38:24,4,Z1,olay_basi_json,142.843,bayt/olay,1,UTF-8 JSON satırı + satır sonu (ortalama)
-2026-12-10T09:38:34,6,Z10,eksik_sensor_id,583,kayıt,1,
-2026-12-10T09:38:34,6,Z10,eksik_bolge,640,kayıt,1,
-2026-12-10T09:38:34,6,Z10,eksik_sicaklik,609,kayıt,1,
-2026-12-10T09:38:34,6,Z10,eksik_nem,602,kayıt,1,
-2026-12-10T09:38:34,6,Z10,eksik_titresim,600,kayıt,1,
-2026-12-10T09:38:34,6,Z10,bos_sensor_id,592,kayıt,1,
-2026-12-10T09:38:34,6,Z10,bos_bolge,611,kayıt,1,
-2026-12-10T09:38:34,6,Z10,bos_sicaklik,621,kayıt,1,
-2026-12-10T09:38:34,6,Z10,bos_nem,591,kayıt,1,
-2026-12-10T09:38:34,6,Z10,bos_titresim,594,kayıt,1,
-2026-12-10T09:38:34,6,Z10,bos_degerli_kayit,3009,kayıt,1,%0.100
-
-2026-12-10T11:32:04,3,ortam,donanim,"12 çekirdek, 1.9 GB RAM (kapsayıcının gördüğü)",-,1,
-2026-12-10T11:32:04,3,ortam,cekirdek,12,çekirdek,1,Spark local[*] bu kadar görev çalıştırır
-2026-12-10T11:32:21,3,Z1,ham_json_toplam,430652291,bayt,1,"14 dosya, s3://ham/iot/"
-2026-12-10T11:32:21,3,Z1,ham_satir,3000000,satır,1,
-2026-12-10T11:32:21,4,Z1,olay_basi_json,142.843,bayt/olay,1,UTF-8 JSON satırı + satır sonu (ortalama)
-2026-12-10T11:32:26,6,Z10,eksik_sensor_id,583,kayıt,1,
-2026-12-10T11:32:26,6,Z10,eksik_bolge,640,kayıt,1,
-2026-12-10T11:32:26,6,Z10,eksik_sicaklik,609,kayıt,1,
-2026-12-10T11:32:26,6,Z10,eksik_nem,602,kayıt,1,
-2026-12-10T11:32:27,6,Z10,eksik_titresim,600,kayıt,1,
-2026-12-10T11:32:27,6,Z10,bos_sensor_id,592,kayıt,1,
-2026-12-10T11:32:27,6,Z10,bos_bolge,611,kayıt,1,
-2026-12-10T11:32:27,6,Z10,bos_sicaklik,621,kayıt,1,
-2026-12-10T11:32:27,6,Z10,bos_nem,591,kayıt,1,
-2026-12-10T11:32:27,6,Z10,bos_titresim,594,kayıt,1,
-2026-12-10T11:32:27,6,Z10,eksik_alanli_kayit,3034,kayıt,1,%0.101
-2026-12-10T11:32:27,6,Z10,bos_degerli_kayit,3009,kayıt,1,%0.100
-2026-12-10T12:18:43,3,ortam,donanim,"12 çekirdek, 1.9 GB RAM (kapsayıcının gördüğü)",-,1,
-2026-12-10T12:18:43,3,ortam,cekirdek,12,çekirdek,1,Spark local[*] bu kadar görev çalıştırır
-2026-12-10T12:18:58,3,Z1,ham_json_toplam,430652291,bayt,1,"14 dosya, s3://ham/iot/"
-2026-12-10T12:18:58,3,Z1,ham_satir,3000000,satır,1,
-2026-12-10T12:18:58,4,Z1,olay_basi_json,142.843,bayt/olay,1,UTF-8 JSON satırı + satır sonu (ortalama)
-2026-12-10T12:19:05,6,Z10,eksik_sensor_id,583,kayıt,1,
-2026-12-10T12:19:05,6,Z10,eksik_bolge,640,kayıt,1,
-2026-12-10T12:19:05,6,Z10,eksik_sicaklik,609,kayıt,1,
-2026-12-10T12:19:05,6,Z10,eksik_nem,602,kayıt,1,
-2026-12-10T12:19:05,6,Z10,eksik_titresim,600,kayıt,1,
-2026-12-10T12:19:05,6,Z10,bos_bolge,611,kayıt,1,
-1,
-2026-12-10T12:19:05,6,Z10,bos_sicaklik,621,kayıt,1,
-2026-12-10T12:19:05,6,Z10,bos_nem,591,kayıt,1,
-2026-12-10T12:19:05,6,Z10,bos_titresim,594,kayıt,1,
-2026-12-10T12:19:05,6,Z10,eksik_alanli_kayit,3034,kayıt,1,%0.101
-2026-12-10T12:19:05,6,Z10,bos_degerli_kayit,3009,kayıt,1,%0.100
-2026-12-10T12:19:25,6,Z10,tekrar_eden_satir,5999,satır,1,birebir aynı JSON satırı (fazla kopya sayısı)
-2026-12-10T12:19:25,6,Z10,temiz_olmayan_toplam,12042,kayıt,1,eksik + boş + tekrar
-2026-12-10T12:20:51,3,veri,farkli_sensor,200,sensör,1,
-2026-12-10T12:20:51,3,veri,zaman_araligi,2026-11-26 00:00:00.339000 → 2026-12-09 23:59:59.987000,-,1,
-2026-12-10T12:20:51,3,veri,sicaklik_yuzdelik_0_1_50_99_99.9_100,4.19 / 7.76 / 21.69 / 35.94 / 56.68 / 75.66,-,1,
-2026-12-10T12:20:51,3,veri,nem_yuzdelik_0_1_50_99_99.9_100,31.6 / 39.9 / 50.5 / 67.5 / 69.9 / 74.9,-,1,
-2026-12-10T12:20:51,3,veri,titresim_yuzdelik_0_1_50_99_99.9_100,0.0 / 0.084 / 0.2 / 0.326 / 3.348 / 3.999,-,1,
-2026-12-10T12:21:04,3,Z3,sensor_id_en_buyuk_pay,0.525,%,1,en büyük 15750 · en küçük 1175 · ortalama 14925 olay
-2026-12-10T12:21:11,3,Z3,bolge_en_buyuk_pay,14.5598,%,1,en büyük 436794 · en küçük 1251 · ortalama 375000 olay
-2026-12-10T12:21:11,4,Z1,gunluk_olay,5184000000,olay/gün,1,60000 olay/s × 86.400 (kart)
-2026-12-10T12:21:11,4,Z1,gunluk_ham_json,740.4983,GB/gün (10^9),1,
-2026-12-10T12:21:11,4,Z1,tepe_hiz,120000,olay/s,1,× 2 tepe çarpanı
-0 gün saklama, 1 kopya"
-2026-12-10T12:21:11,4,Z1,tepe_giris_bant,17.1412,MB/s,1,
-2026-12-10T12:21:11,4,Z1,saklanan_ham_json_10x,222149.502,GB (10^9),1,
-2026-12-10T12:21:11,4,Z1,saklanan_ham_json_100x,2221495.0203,GB (10^9),1,
-2026-12-10T12:24:06,6,Z2,json_okuma_sema_cikarimli,25.0848,s,1,spark.read.json (tek tur)
-2026-12-10T12:24:06,6,Z2,json_okuma_elle_sema,5.182,s,1,spark.read.schema(SEMA).json (tek tur)
-2026-12-10T12:24:07,6,Z2,json_boyut,430652291,bayt,1,14 dosya
-2026-12-10T12:24:34,6,Z2,sorgu_json,5.6735,s,3,"ortanca; en iyi 4.23 s; tümü [5.67, 5.91, 4.23]"
-2026-12-10T12:25:08,6,Z2,parquet_snappy_boyut,42150521,bayt,1,14 dosya
-2026-12-10T12:25:08,6,Z2,parquet_snappy_yazma,27.4348,s,1,JSON okuma + dönüştürme dahil (tek tur)
-2026-12-10T12:25:08,6,Z2,sorgu_parquet_snappy,1.3556,s,3,ortanca; en iyi 1.28 s
-2026-12-10T12:25:08,6,Z2,json_parquet_oran_snappy,10.217,kat,1,JSON boyutu ÷ Parquet boyutu
-2026-12-10T12:29:09,6,Z2,json_okuma_sema_cikarimli,20.8365,s,1,spark.read.json (tek tur)
-2026-12-10T12:29:09,6,Z2,json_okuma_elle_sema,3.622,s,1,spark.read.schema(SEMA).json (tek tur)
-2026-12-10T12:29:09,6,Z2,json_boyut,430652291,bayt,1,14 dosya
-2026-12-10T12:29:34,6,Z2,sorgu_json,4.9156,s,3,"ortanca; en iyi 4.90 s; tümü [4.92, 6.8, 4.9]"
-2026-12-10T12:30:16,6,Z2,parquet_snappy_boyut,42153436,bayt,1,14 dosya
-2026-12-10T12:30:16,6,Z2,parquet_snappy_yazma,30.5845,s,1,JSON okuma + dönüştürme dahil (tek tur)
-2026-12-10T12:30:16,6,Z2,sorgu_parquet_snappy,2.018,s,3,ortanca; en iyi 1.81 s
-2026-12-10T12:30:16,6,Z2,json_parquet_oran_snappy,10.2163,kat,1,JSON boyutu ÷ Parquet boyutu
-2026-12-10T12:31:00,6,Z2,parquet_zstd_boyut,36603758,bayt,1,14 dosya
-2026-12-10T12:31:00,6,Z2,parquet_zstd_yazma,34.608,s,1,JSON okuma + dönüştürme dahil (tek tur)
-2026-12-10T12:31:00,6,Z2,sorgu_parquet_zstd,1.3777,s,3,ortanca; en iyi 1.15 s
-2026-12-10T12:31:00,6,Z2,json_parquet_oran_zstd,11.7652,kat,1,JSON boyutu ÷ Parquet boyutu
-2026-12-10T12:31:34,6,Z2,parquet_gzip_boyut,36513548,bayt,1,14 dosya
-2026-12-10T12:31:34,6,Z2,parquet_gzip_yazma,27.2476,s,1,JSON okuma + dönüştürme dahil (tek tur)
-2026-12-10T12:31:34,6,Z2,sorgu_parquet_gzip,1.379,s,3,ortanca; en iyi 1.36 s
-2026-12-10T12:31:34,6,Z2,json_parquet_oran_gzip,11.7943,kat,1,JSON boyutu ÷ Parquet boyutu
-2026-12-10T12:34:56,6,Z2,parquet_tum_sutun_tarama,30.506,s,3,SELECT * (zstd)
-2026-12-10T12:34:56,6,Z2,parquet_3_sutun_tarama,16.4923,s,3,3 sütun (zstd)
-2026-12-10T12:36:23,6,Z4,duzen_bolumsuz_dosya_sayisi,5,dosya,1,
-2026-12-10T12:36:23,6,Z4,duzen_bolumsuz_ort_dosya,7.0606,MB,1,
-2026-12-10T12:36:27,6,Z4,duzen_bolumsuz_tek_gun_sorgu,0.7022,s,3,tarih = 2026-12-09; en iyi 0.61 s
-2026-12-10T12:36:28,6,Z4,duzen_tarih_dosya_sayisi,14,dosya,1,
-2026-12-10T12:36:28,6,Z4,duzen_tarih_ort_dosya,2.6146,MB,1,
-2026-12-10T12:36:40,6,Z4,duzen_tarih_tek_gun_sorgu,0.4338,s,3,tarih = 2026-12-09; en iyi 0.39 s
-2026-12-10T12:36:40,6,Z4,duzen_tarih_tek_dosya_dosya_sayisi,14,dosya,1,
-2026-12-10T12:36:40,6,Z4,duzen_tarih_tek_dosya_ort_dosya,2.614,MB,1,
-2026-12-10T12:36:42,6,Z4,duzen_tarih_tek_dosya_tek_gun_sorgu,0.4466,s,3,tarih = 2026-12-09; en iyi 0.31 s
-2026-12-10T12:37:36,7,Z3,sensor_id_farkli_deger,200,değer,1,
-2026-12-10T12:37:36,7,Z3,sensor_id_en_buyuk_pay,0.5252,%,1,
-2026-12-10T12:37:36,7,Z3,sensor_id_en_dolu_bolum_ort_orani,1.3285,kat,1,hash mod 8; dolu bölüm 8/8
-2026-12-10T12:37:38,7,Z3,bolge_farkli_deger,7,değer,1,
-2026-12-10T12:37:38,7,Z3,bolge_en_buyuk_pay,14.5657,%,1,
-2026-12-10T12:37:38,7,Z3,bolge_en_dolu_bolum_ort_orani,3.4312,kat,1,"hash mod 8; dolu bölüm 4/8 · SICAK NOKTA (>1,5)"
-2026-12-10T12:37:40,7,Z3,tarih_farkli_deger,14,değer,1,
-2026-12-10T12:37:40,7,Z3,tarih_en_buyuk_pay,7.1433,%,1,
-2026-12-10T12:37:40,7,Z3,tarih_en_dolu_bolum_ort_orani,2.2856,kat,1,"hash mod 8; dolu bölüm 6/8 · SICAK NOKTA (>1,5)"
-2026-12-10T12:37:41,7,Z3,saat_farkli_deger,24,değer,1,
-2026-12-10T12:37:41,7,Z3,saat_en_buyuk_pay,4.1968,%,1,
-2026-12-10T12:37:41,7,Z3,saat_en_dolu_bolum_ort_orani,1.6643,kat,1,"hash mod 8; dolu bölüm 7/8 · SICAK NOKTA (>1,5)"
-2026-12-10T12:37:43,7,Z3,bolge_tuzlama_once,3.4312,kat,1,en dolu ÷ ortalama
-2026-12-10T12:37:43,7,Z3,bolge_tuzlama_sonra,1.6153,kat,1,anahtar = bolge#(hash(sensor_id) mod 8)
-2026-12-10T12:38:12,7,Z3,bolge_ortanca_sure_tuzsuz,2.25,s,3,en iyi 2.23 s
-2026-12-10T12:38:12,7,Z3,bolge_ortanca_sure_tuzlu,3.6842,s,3,en iyi 3.30 s
-2026-12-10T12:38:31,7,Z3,tekrar_olay,5995,olay,1,bütün alanları aynı olan fazla kopya
-2026-12-10T12:38:31,7,Z3,ayni_anahtar_farkli_olcum,31,olay,1,"(sensor_id, olay_zamani) aynı ama ölçüm farklı — yalnızca bu ikiliyle ayıklasaydık silinecek GERÇEK olay"
-2026-12-10T12:38:31,7,Z3,tekrarsiz_sayim_sapmasi,0.2004,%,1,tekrar ayıklanmasa olay sayısı bu kadar fazla çıkardı
-2026-12-10T12:40:18,8,Z10,karantina_kayit,1175,kayıt,1,%0.039 · s3://tablolar/iot_karantina
-2026-12-10T12:40:18,8,Z10,bolge_duzeltilen,1251,kayıt,1,bolge boyut tablosundan dolduruldu
-2026-12-10T12:40:18,8,Z10,tekrar_ayiklanan,5997,kayıt,1,dropDuplicates(bütün alanlar)
-2026-12-10T12:40:18,8,Z10,temiz_kayit,2992828,kayıt,1,
-2026-12-10T12:40:19,8,Z4,delta_dosya_sayisi,14,dosya,1,s3://tablolar/iot (gün başına 1 dosya)
-2026-12-10T12:40:19,8,Z5,temizle_yaz_sure,48.1998,s,1,JSON oku + temizle + Delta yaz (tek tur)
-2026-12-10T12:40:22,8,Z10,karantina_sensor_id_yok,1175,kayıt,1,
-2026-12-10T12:40:46,8,Z10,anomali_TX-200_saat14,524,olay,1,T2 en yoğun model×saat
-2026-12-10T12:40:46,8,Z10,anomali_TX-200_saat08,495,olay,1,T2 en yoğun model×saat
-2026-12-10T12:40:46,8,Z10,anomali_TX-200_saat06,468,olay,1,T2 en yoğun model×saat
-2026-12-10T12:40:46,8,Z10,anomali_toplam,12127,olay,1,titresim > 1.0
-2026-12-10T12:40:46,8,Z10,kayip_sensor-117,30.62,%,1,"model KM-5, 10645 olay"
-2026-12-10T12:40:46,8,Z10,kayip_sensor-156,30.3,%,1,"model TX-200, 10694 olay"
-2026-12-10T12:40:46,8,Z10,kayip_sensor-182,30.1,%,1,"model SN-10, 10724 olay"
-2026-12-10T12:40:46,8,Z10,kayip_sensor-195,29.81,%,1,"model KM-5, 10769 olay"
-2026-12-10T12:40:46,8,Z10,gunluk_genlik_Akdeniz,8.02,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 24.81, max 32.83)"
-2026-12-10T12:40:46,8,Z10,gunluk_genlik_Doğu_Anadolu,7.98,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 8.11, max 16.09)"
-2026-12-10T12:40:46,8,Z10,gunluk_genlik_Ege,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 22.06, max 30.07)"
-2026-12-10T12:40:46,8,Z10,gunluk_genlik_Güneydoğu,8.0,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 27.45, max 35.45)"
-2026-12-10T12:40:46,8,Z10,gunluk_genlik_Karadeniz,7.97,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 11.2, max 19.17)"
-2026-12-10T12:40:46,8,Z10,gunluk_genlik_Marmara,8.02,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 16.6, max 24.62)"
-2026-12-10T12:40:46,8,Z10,gunluk_genlik_İç_Anadolu,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 14.3, max 22.31)"
-2026-12-10T12:41:02,8,Z5,join_sortmerge_sure,2.2511,s,5,"SortMergeJoin, plan 8 Exchange; en iyi 1.83 s; tümü [2.66, 3.08, 2.25, 1.83, 2.04]"
-2026-12-10T12:41:18,8,Z5,join_broadcast_sure,2.4333,s,5,"BroadcastHashJoin, plan 6 Exchange; en iyi 1.96 s; tümü [2.81, 3.07, 2.43, 1.96, 2.41]"
-2026-12-10T12:41:34,8,Z5,tam_join_sortmerge_sure,3.1823,s,3,filtresiz join; en iyi 3.18 s
-2026-12-10T12:41:42,8,Z5,tam_join_broadcast_sure,1.993,s,3,filtresiz join; en iyi 1.69 s
-2026-12-10T12:42:43,10,Z7,delta_surum_once,1,sürüm,1,
-2026-12-10T12:42:43,10,Z7,delta_surum_sonra,2,sürüm,1,UPDATE supheli = true WHERE sicaklik > 70
-2026-12-10T12:42:43,10,Z7,supheli_yeni_surum,216,kayıt,1,
-2026-12-10T12:42:43,10,Z7,supheli_eski_surum_versionAsOf,0,kayıt,1,versionAsOf 1
-2026-12-10T12:42:44,10,Z7,eski_surum_satir,2992828,satır,1,
-2026-12-10T12:47:45,9,Z6,mongo_sensor_gunluk_belge,2800,belge,1,"upsert: 2800 yeni, 0 güncellenen"
-2026-12-10T12:47:45,9,Z6,mongo_sensor_belge,200,belge,1,
-2026-12-10T12:47:45,9,Z6,mongo_sensor_ort_belge,1445,bayt,1,16 MiB sınırının çok altında
-2026-12-10T12:47:49,9,Z6,E1_sensor_karti_p50,0.3841,ms,1000,
-2026-12-10T12:47:49,9,Z6,E1_sensor_karti_p99,2.8572,ms,1000,senaryo sınırı p99 ≤ 200 ms
-2026-12-10T12:47:49,9,Z6,E2_bolge_gun_top10_p50,0.419,ms,1000,
-2026-12-10T12:47:49,9,Z6,E2_bolge_gun_top10_p99,3.1075,ms,1000,senaryo sınırı p99 ≤ 200 ms
-2026-12-10T12:47:50,9,Z6,E2_indekssiz_p50,1.3585,ms,300,
-2026-12-10T12:47:50,9,Z6,E2_indekssiz_p99,2.7622,ms,300,senaryo sınırı p99 ≤ 200 ms
-2026-12-10T12:47:50,9,Z6,E2_plan_indeksli,LIMIT → FETCH → IXSCAN,-,1,
-2026-12-10T12:47:50,9,Z6,E2_plan_indekssiz,SORT → COLLSCAN,-,1,
-2026-12-10T12:47:50,9,Z6,uyari_belge,0,belge,1,akış işinin A1 uyarıları
-2026-12-10T12:47:51,9,Z6,E3_son_uyarilar_p50,0.3101,ms,1000,
-2026-12-10T12:47:51,9,Z6,E3_son_uyarilar_p99,2.7394,ms,1000,senaryo sınırı p99 ≤ 200 ms
-2026-12-10T12:57:57,11,Z8,wm_kart_gonderilen_uretici,17509,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-10T12:57:57,11,Z8,wm_kart_kafka_kayit,17547,kayıt,1,tekrarlar dahil
-2026-12-10T12:58:05,11,Z8,wm_kart_kafka_tekrar,38,kayıt,1,
-2026-12-10T12:58:05,11,Z8,wm_kart_gec_gelen,2589,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-10T12:58:05,11,Z8,wm_kart_kapali_pencere_beklenen,9648,olay,1,2026-12-10 12:47:00 – 2026-12-10 12:53:00
-2026-12-10T12:58:05,11,Z8,wm_kart_kapali_pencere_sayilan,9648,olay,1,
-2026-12-10T12:58:05,11,Z8,wm_kart_sayima_girmeyen,0,olay,1,%0.00
-2026-12-10T12:58:05,11,Z8,wm_kart_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-10T13:07:09,11,Z8,wm_gec30_gonderilen_uretici,17546,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-10T13:07:09,11,Z8,wm_gec30_kafka_kayit,17581,kayıt,1,tekrarlar dahil
-2026-12-10T13:07:17,11,Z8,wm_gec30_kafka_tekrar,35,kayıt,1,
-2026-12-10T13:07:17,11,Z8,wm_gec30_gec_gelen,5277,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-10T13:07:17,11,Z8,wm_gec30_kapali_pencere_beklenen,10386,olay,1,2026-12-10 12:56:00 – 2026-12-10 13:02:00
-2026-12-10T13:07:17,11,Z8,wm_gec30_kapali_pencere_sayilan,10386,olay,1,
-2026-12-10T13:07:17,11,Z8,wm_gec30_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-10T13:16:19,11,Z8,wm_kisa30_gonderilen_uretici,17495,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-10T13:16:19,11,Z8,wm_kisa30_kafka_kayit,17536,kayıt,1,tekrarlar dahil
-2026-12-10T13:16:28,11,Z8,wm_kisa30_kafka_tekrar,41,kayıt,1,
-2026-12-10T13:16:28,11,Z8,wm_kisa30_gec_gelen,5209,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-10T13:16:28,11,Z8,wm_kisa30_kapali_pencere_beklenen,14787,olay,1,2026-12-10 13:06:00 – 2026-12-10 13:13:00
-2026-12-10T13:16:28,11,Z8,wm_kisa30_kapali_pencere_sayilan,11204,olay,1,
-2026-12-10T13:16:28,11,Z8,wm_kisa30_sayima_girmeyen,3583,olay,1,%24.23
-2026-12-10T13:16:28,11,Z8,wm_kisa30_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-10T13:24:15,11,Z8,yeniden_baslatma_gonderilen_uretici,14598,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-10T13:24:15,11,Z8,yeniden_baslatma_kafka_kayit,14626,kayıt,1,tekrarlar dahil
-2026-12-10T13:24:23,11,Z8,yeniden_baslatma_kafka_tekrar,28,kayıt,1,
-2026-12-10T13:24:23,11,Z8,yeniden_baslatma_gec_gelen,2220,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-10T13:24:23,11,Z8,yeniden_baslatma_kapali_pencere_beklenen,5422,olay,1,2026-12-10 13:15:00 – 2026-12-10 13:19:00
-2026-12-10T13:24:23,11,Z8,yeniden_baslatma_kapali_pencere_sayilan,5422,olay,1,
-2026-12-10T13:24:23,11,Z8,yeniden_baslatma_sayima_girmeyen,0,olay,1,%0.00
-2026-12-10T13:24:23,11,Z8,yeniden_baslatma_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-10T13:26:22,11,Z8,uyari_pencere_sayisi,13,pencere,1,sensor-101 için uyarı veren kayan pencere
-2026-12-10T13:26:22,11,Z8,uyari_gecikmesi_en_fazla,11.285,s,13,uyarının MongoDB'ye yazıldığı an − olayın Kafka'ya ulaştığı an; kart sınırı 120 s
-2026-12-10T13:26:29,9,Z6,E1_sensor_karti_p50,0.4541,ms,1000,
-2026-12-10T13:26:29,9,Z6,E1_sensor_karti_p99,1.1905,ms,1000,senaryo sınırı p99 ≤ 200 ms
-2026-12-10T13:26:30,9,Z6,E2_bolge_gun_top10_p50,0.5525,ms,1000,
-2026-12-10T13:26:30,9,Z6,E2_bolge_gun_top10_p99,2.0177,ms,1000,senaryo sınırı p99 ≤ 200 ms
-2026-12-10T13:26:30,9,Z6,E2_indekssiz_p50,1.4258,ms,300,
-2026-12-10T13:26:30,9,Z6,E2_indekssiz_p99,2.7842,ms,300,senaryo sınırı p99 ≤ 200 ms
-2026-12-10T13:26:30,9,Z6,E2_plan_indeksli,LIMIT → FETCH → IXSCAN,-,1,
-2026-12-10T13:26:30,9,Z6,E2_plan_indekssiz,SORT → COLLSCAN,-,1,
-2026-12-10T13:26:30,9,Z6,uyari_belge,13,belge,1,akış işinin A1 uyarıları
-2026-12-10T13:26:31,9,Z6,E3_son_uyarilar_p50,0.4718,ms,1000,
-2026-12-10T13:26:31,9,Z6,E3_son_uyarilar_p99,1.6051,ms,1000,senaryo sınırı p99 ≤ 200 ms
-2026-12-10T16:45:10,11,Z8,kirilma_kafka_gonderilen_uretici,8773,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
-2026-12-10T16:45:10,11,Z8,kirilma_kafka_kafka_kayit,8794,kayıt,1,tekrarlar dahil
-2026-12-10T16:45:20,11,Z8,kirilma_kafka_kafka_tekrar,21,kayıt,1,
-2026-12-10T16:45:20,11,Z8,kirilma_kafka_gec_gelen,1286,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
-2026-12-10T16:45:20,11,Z8,kirilma_kafka_kapali_pencere_beklenen,1032,olay,1,2026-12-10 16:37:00 – 2026-12-10 16:40:00
-2026-12-10T16:45:20,11,Z8,kirilma_kafka_kapali_pencere_sayilan,1032,olay,1,
-2026-12-10T16:45:20,11,Z8,kirilma_kafka_sayima_girmeyen,0,olay,1,%0.00
-2026-12-10T16:45:20,11,Z8,kirilma_kafka_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
-2026-12-10T16:57:56,14,Z11,tepe_50_uretici_gercek_hiz,47.7049,olay/s,1,istenen 50 olay/s
-2026-12-10T16:57:56,14,Z11,tepe_50_spark_isleme_hizi_en_yuksek,74.9,olay/s,1,A2 sorgusu processedRowsPerSecond (local[*])
-2026-12-10T16:57:56,14,Z11,tepe_50_yigin_suresi_en_uzun,20.581,s,1,tetik aralığı 10 s; > 10 s ise iş geride kalır
-2026-12-10T16:57:56,14,Z11,tepe_2000_uretici_gercek_hiz,1702.7445,olay/s,1,istenen 2000 olay/s
-2026-12-10T16:57:56,14,Z11,tepe_2000_spark_isleme_hizi_en_yuksek,1852.2,olay/s,1,A2 sorgusu processedRowsPerSecond (local[*])
-2026-12-10T16:57:56,14,Z11,tepe_2000_yigin_suresi_en_uzun,19.589,s,1,tetik aralığı 10 s; > 10 s ise iş geride kalır
-2026-12-10T16:57:56,14,Z11,tepe_6000_uretici_gercek_hiz,3778.4557,olay/s,1,istenen 6000 olay/s
-2026-12-10T16:57:56,14,Z11,tepe_6000_spark_isleme_hizi_en_yuksek,1491.5,olay/s,1,A2 sorgusu processedRowsPerSecond (local[*])
-2026-12-10T16:57:56,14,Z11,tepe_6000_yigin_suresi_en_uzun,70.984,s,1,tetik aralığı 10 s; > 10 s ise iş geride kalır
-2026-12-10T16:57:56,14,Z11,kafka_1_bolum_uretici,111203.8,kayıt/s,1,"15.17 MB/s · kafka-producer-perf-test, acks=all, 143 B"
-2026-12-10T16:57:56,14,Z11,kafka_1_bolum_tuketici,308404.0093,kayıt/s,1,42.0587 MB/s · kafka-consumer-perf-test
-2026-12-10T20:49:36,8,Z10,karantina_kayit,1175,kayıt,1,%0.039 · s3://tablolar/iot_karantina
-2026-12-10T20:49:36,8,Z10,bolge_duzeltilen,1251,kayıt,1,bolge boyut tablosundan dolduruldu
-2026-12-10T20:49:36,8,Z10,tekrar_ayiklanan,5997,kayıt,1,dropDuplicates(bütün alanlar)
-2026-12-10T20:49:36,8,Z10,temiz_kayit,2992828,kayıt,1,
-2026-12-10T20:49:36,8,Z4,delta_dosya_sayisi,42,dosya,1,s3://tablolar/iot (gün başına 1 dosya)
-2026-12-10T20:49:36,8,Z5,temizle_yaz_sure,62.2581,s,1,JSON oku + temizle + Delta yaz (tek tur)
-2026-12-10T20:49:40,8,Z10,karantina_sensor_id_yok,1175,kayıt,1,
-2026-12-10T20:50:55,8,Z10,anomali_TX-200_saat14,524,olay,1,T2 en yoğun model×saat
-2026-12-10T20:50:55,8,Z10,anomali_TX-200_saat08,495,olay,1,T2 en yoğun model×saat
-2026-12-10T20:50:55,8,Z10,anomali_TX-200_saat06,468,olay,1,T2 en yoğun model×saat
-2026-12-10T20:50:55,8,Z10,anomali_toplam,12127,olay,1,titresim > 1.0
-2026-12-10T20:50:55,8,Z10,kayip_sensor-117,30.62,%,1,"model KM-5, 10645 olay"
-2026-12-10T20:50:55,8,Z10,kayip_sensor-078,30.5,%,1,"model KM-5, 10663 olay"
-2026-12-10T20:50:55,8,Z10,kayip_sensor-156,30.3,%,1,"model TX-200, 10694 olay"
-2026-12-10T20:50:55,8,Z10,kayip_sensor-182,30.1,%,1,"model SN-10, 10724 olay"
-2026-12-10T20:50:55,8,Z10,kayip_sensor-195,29.81,%,1,"model KM-5, 10769 olay"
-2026-12-10T20:50:55,8,Z10,gunluk_genlik_Akdeniz,8.02,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 24.81, max 32.83)"
-2026-12-10T20:50:55,8,Z10,gunluk_genlik_Doğu_Anadolu,7.98,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 8.11, max 16.09)"
-2026-12-10T20:50:55,8,Z10,gunluk_genlik_Ege,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 22.06, max 30.07)"
-2026-12-10T20:50:55,8,Z10,gunluk_genlik_Güneydoğu,8.0,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 27.45, max 35.45)"
-2026-12-10T20:50:55,8,Z10,gunluk_genlik_Karadeniz,7.97,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 11.2, max 19.17)"
-2026-12-10T20:50:55,8,Z10,gunluk_genlik_Marmara,8.02,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 16.6, max 24.62)"
-2026-12-10T20:50:55,8,Z10,gunluk_genlik_İç_Anadolu,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 14.3, max 22.31)"
-2026-12-10T21:13:18,8,Z10,karantina_kayit,1175,kayıt,1,%0.039 · s3://tablolar/iot_karantina
-2026-12-10T21:13:18,8,Z10,bolge_duzeltilen,1251,kayıt,1,bolge boyut tablosundan dolduruldu
-2026-12-10T21:13:18,8,Z10,tekrar_ayiklanan,5997,kayıt,1,dropDuplicates(bütün alanlar)
-2026-12-10T21:13:18,8,Z10,temiz_kayit,2992828,kayıt,1,
-2026-12-10T21:13:18,8,Z4,delta_dosya_sayisi,56,dosya,1,s3://tablolar/iot (gün başına 1 dosya)
-2026-12-10T21:13:18,8,Z4,delta_ort_dosya,2.3317,MB,1,
-2026-12-10T21:13:18,8,Z5,temizle_yaz_sure,48.7981,s,1,JSON oku + temizle + Delta yaz (tek tur)
-2026-12-10T21:13:22,8,Z10,karantina_sensor_id_yok,1175,kayıt,1,
-2026-12-10T21:13:52,8,Z10,anomali_TX-200_saat14,524,olay,1,T2 en yoğun model×saat
-2026-12-10T21:13:52,8,Z10,anomali_TX-200_saat08,495,olay,1,T2 en yoğun model×saat
-2026-12-10T21:13:52,8,Z10,anomali_TX-200_saat06,468,olay,1,T2 en yoğun model×saat
-2026-12-10T21:13:52,8,Z10,anomali_toplam,12127,olay,1,titresim > 1.0
-2026-12-10T21:13:52,8,Z10,kayip_sensor-117,30.62,%,1,"model KM-5, 10645 olay"
-2026-12-10T21:13:52,8,Z10,kayip_sensor-078,30.5,%,1,"model KM-5, 10663 olay"
-2026-12-10T21:13:52,8,Z10,kayip_sensor-156,30.3,%,1,"model TX-200, 10694 olay"
-2026-12-10T21:13:52,8,Z10,kayip_sensor-182,30.1,%,1,"model SN-10, 10724 olay"
-2026-12-10T21:13:52,8,Z10,kayip_sensor-195,29.81,%,1,"model KM-5, 10769 olay"
-2026-12-10T21:13:52,8,Z10,gunluk_genlik_Akdeniz,8.02,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 24.81, max 32.83)"
-2026-12-10T21:13:53,8,Z10,gunluk_genlik_Doğu_Anadolu,7.98,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 8.11, max 16.09)"
-2026-12-10T21:13:53,8,Z10,gunluk_genlik_Ege,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 22.06, max 30.07)"
-2026-12-10T21:13:53,8,Z10,gunluk_genlik_Güneydoğu,8.0,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 27.45, max 35.45)"
-2026-12-10T21:13:53,8,Z10,gunluk_genlik_Karadeniz,7.97,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 11.2, max 19.17)"
-2026-12-10T21:13:53,8,Z10,gunluk_genlik_Marmara,8.02,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 16.6, max 24.62)"
-2026-12-10T21:13:53,8,Z10,gunluk_genlik_İç_Anadolu,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 14.3, max 22.31)"
-2026-12-10T21:18:25,3,ortam,donanim,"12 çekirdek, 1.9 GB RAM (kapsayıcının gördüğü)",-,1,
-2026-12-10T21:18:25,3,ortam,cekirdek,12,çekirdek,1,Spark local[*] bu kadar görev çalıştırır
-2026-12-10T21:19:41,3,Z1,ham_json_toplam,430652291,bayt,1,"14 dosya, s3://ham/iot/"
-2026-12-10T21:19:41,3,Z1,ham_satir,3000000,satır,1,
-2026-12-10T21:19:41,4,Z1,olay_basi_json,142.843,bayt/olay,1,UTF-8 JSON satırı + satır sonu (ortalama)
-2026-12-10T21:22:23,6,Z10,eksik_sensor_id,583,kayıt,1,
-2026-12-10T21:22:24,6,Z10,bos_titresim,594,kayıt,1,
-026-12-10T21:22:23,6,Z10,eksik_sicaklik,609,kayıt,1,
-2026-12-10T21:22:23,6,Z10,eksik_nem,602,kayıt,1,
-2026-12-10T21:22:23,6,Z10,eksik_titresim,600,kayıt,1,
-2026-12-10T21:22:23,6,Z10,bos_sensor_id,592,kayıt,1,
-2026-12-10T21:22:23,6,Z10,bos_bolge,611,kayıt,1,
-2026-12-10T21:22:23,6,Z10,bos_sicaklik,621,kayıt,1,
-2026-12-10T21:22:24,6,Z10,bos_nem,591,kayıt,1,
-2026-12-10T21:22:24,6,Z10,eksik_alanli_kayit,3034,kayıt,1,%0.101
-2026-12-10T21:22:24,6,Z10,bos_degerli_kayit,3009,kayıt,1,%0.100
+2026-12-11T08:39:22,3,ortam,donanim,"16 çekirdek, 13.5 GB RAM (kapsayıcının gördüğü); Spark local[4], driver 2g",-,1,
+2026-12-11T08:39:22,3,ortam,cekirdek,4,çekirdek,1,Spark local[4] paralel görev sayısı
+2026-12-11T08:39:33,3,Z1,ham_json_toplam,430652196,bayt,1,"14 dosya, s3://ham/iot/"
+2026-12-11T08:39:33,3,Z1,ham_satir,3000000,satır,1,
+2026-12-11T08:39:33,4,Z1,olay_basi_json,142.8428,bayt/olay,1,UTF-8 JSON satırı + satır sonu (ortalama)
+2026-12-11T08:39:39,6,Z10,eksik_sensor_id,576,kayıt,1,
+2026-12-11T08:39:39,6,Z10,eksik_bolge,634,kayıt,1,
+2026-12-11T08:39:39,6,Z10,eksik_sicaklik,612,kayıt,1,
+2026-12-11T08:39:39,6,Z10,eksik_nem,605,kayıt,1,
+2026-12-11T08:39:39,6,Z10,eksik_titresim,604,kayıt,1,
+2026-12-11T08:39:39,6,Z10,bos_sensor_id,589,kayıt,1,
+2026-12-11T08:39:39,6,Z10,bos_bolge,608,kayıt,1,
+2026-12-11T08:39:39,6,Z10,bos_sicaklik,612,kayıt,1,
+2026-12-11T08:39:39,6,Z10,bos_nem,592,kayıt,1,
+2026-12-11T08:39:39,6,Z10,bos_titresim,571,kayıt,1,
+2026-12-11T08:39:39,6,Z10,eksik_alanli_kayit,3031,kayıt,1,%0.101
+2026-12-11T08:39:39,6,Z10,bos_degerli_kayit,2972,kayıt,1,%0.099
+2026-12-11T08:39:47,6,Z10,tekrar_eden_satir,6003,satır,1,birebir aynı JSON satırı (fazla kopya sayısı)
+2026-12-11T08:39:47,6,Z10,temiz_olmayan_toplam,12006,kayıt,1,eksik + boş + tekrar
+2026-12-11T08:40:17,3,veri,farkli_sensor,200,sensör,1,
+2026-12-11T08:40:17,3,veri,zaman_araligi,2026-11-27 00:00:00.339000 → 2026-12-10 23:59:59.987000,-,1,
+2026-12-11T08:40:17,3,veri,sicaklik_yuzdelik_0_1_50_99_99.9_100,4.19 / 7.76 / 21.69 / 35.94 / 57.01 / 75.91,-,1,
+2026-12-11T08:40:17,3,veri,nem_yuzdelik_0_1_50_99_99.9_100,31.6 / 39.9 / 50.5 / 67.5 / 69.9 / 74.9,-,1,
+2026-12-11T08:40:17,3,veri,titresim_yuzdelik_0_1_50_99_99.9_100,0.0 / 0.084 / 0.2 / 0.326 / 3.385 / 3.999,-,1,
+2026-12-11T08:40:21,3,Z3,sensor_id_en_buyuk_pay,0.5244,%,1,en büyük 15732 · en küçük 1165 · ortalama 14925 olay
+2026-12-11T08:40:25,3,Z3,bolge_en_buyuk_pay,14.5467,%,1,en büyük 436400 · en küçük 1242 · ortalama 375000 olay
+2026-12-11T08:40:25,4,Z1,gunluk_olay,5184000000,olay/gün,1,60000 olay/s × 86.400 (kart)
+2026-12-11T08:40:25,4,Z1,gunluk_ham_json,740.4972,GB/gün (10^9),1,
+2026-12-11T08:40:25,4,Z1,saklanan_ham_json,22214.9164,GB (10^9),1,"× 30 gün saklama, 1 kopya"
+2026-12-11T08:40:25,4,Z1,tepe_hiz,120000,olay/s,1,× 2 tepe çarpanı
+2026-12-11T08:40:25,4,Z1,tepe_giris_bant,17.1411,MB/s,1,
+2026-12-11T08:40:25,4,Z1,saklanan_ham_json_10x,222149.164,GB (10^9),1,
+2026-12-11T08:40:25,4,Z1,saklanan_ham_json_100x,2221491.6403,GB (10^9),1,
+2026-12-11T08:41:01,6,Z2,json_okuma_sema_cikarimli,18.1472,s,1,spark.read.json (tek tur)
+2026-12-11T08:41:01,6,Z2,json_okuma_elle_sema,3.4438,s,1,spark.read.schema(SEMA).json (tek tur)
+2026-12-11T08:41:01,6,Z2,json_boyut,430652196,bayt,1,14 dosya
+2026-12-11T08:41:22,6,Z2,sorgu_json,4.4519,s,3,"ortanca; en iyi 4.41 s; tümü [4.45, 4.59, 4.41]"
+2026-12-11T08:42:20,6,Z2,parquet_snappy_boyut,42155664,bayt,1,14 dosya
+2026-12-11T08:42:20,6,Z2,parquet_snappy_yazma,14.9299,s,3,"JSON okuma + dönüştürme dahil; ortanca, en iyi 14.93 s"
+2026-12-11T08:42:20,6,Z2,sorgu_parquet_snappy,0.8171,s,3,ortanca; en iyi 0.76 s
+2026-12-11T08:42:20,6,Z2,json_parquet_oran_snappy,10.2158,kat,1,JSON boyutu ÷ Parquet boyutu
+2026-12-11T08:43:08,6,Z2,parquet_zstd_boyut,36612081,bayt,1,14 dosya
+2026-12-11T08:43:08,6,Z2,parquet_zstd_yazma,14.6459,s,3,"JSON okuma + dönüştürme dahil; ortanca, en iyi 14.58 s"
+2026-12-11T08:43:08,6,Z2,sorgu_parquet_zstd,0.6901,s,3,ortanca; en iyi 0.68 s
+2026-12-11T08:43:08,6,Z2,json_parquet_oran_zstd,11.7626,kat,1,JSON boyutu ÷ Parquet boyutu
+2026-12-11T08:43:58,6,Z2,parquet_gzip_boyut,36521834,bayt,1,14 dosya
+2026-12-11T08:43:58,6,Z2,parquet_gzip_yazma,15.7119,s,3,"JSON okuma + dönüştürme dahil; ortanca, en iyi 15.38 s"
+2026-12-11T08:43:58,6,Z2,sorgu_parquet_gzip,0.7899,s,3,ortanca; en iyi 0.73 s
+2026-12-11T08:43:58,6,Z2,json_parquet_oran_gzip,11.7916,kat,1,JSON boyutu ÷ Parquet boyutu
+2026-12-11T08:45:08,6,Z2,parquet_tum_sutun_tarama,12.1754,s,3,SELECT * (zstd)
+2026-12-11T08:45:08,6,Z2,parquet_3_sutun_tarama,4.9014,s,3,3 sütun (zstd)
+2026-12-11T08:45:55,6,Z4,duzen_bolumsuz_dosya_sayisi,5,dosya,1,
+2026-12-11T08:45:55,6,Z4,duzen_bolumsuz_ort_dosya,7.0605,MB,1,
+2026-12-11T08:45:57,6,Z4,duzen_bolumsuz_tek_gun_sorgu,0.4415,s,3,tarih = 2026-12-10; en iyi 0.42 s
+2026-12-11T08:45:57,6,Z4,duzen_tarih_dosya_sayisi,14,dosya,1,
+2026-12-11T08:45:57,6,Z4,duzen_tarih_ort_dosya,2.6151,MB,1,
+2026-12-11T08:45:58,6,Z4,duzen_tarih_tek_gun_sorgu,0.263,s,3,tarih = 2026-12-10; en iyi 0.26 s
+2026-12-11T08:45:59,6,Z4,duzen_tarih_tek_dosya_dosya_sayisi,14,dosya,1,
+2026-12-11T08:45:59,6,Z4,duzen_tarih_tek_dosya_ort_dosya,2.6151,MB,1,
+2026-12-11T08:46:00,6,Z4,duzen_tarih_tek_dosya_tek_gun_sorgu,0.268,s,3,tarih = 2026-12-10; en iyi 0.26 s
+2026-12-11T08:46:45,7,Z3,sensor_id_farkli_deger,200,değer,1,
+2026-12-11T08:46:45,7,Z3,sensor_id_en_buyuk_pay,0.5246,%,1,
+2026-12-11T08:46:45,7,Z3,sensor_id_en_dolu_bolum_ort_orani,1.3285,kat,1,hash mod 8; dolu bölüm 8/8
+2026-12-11T08:46:46,7,Z3,bolge_farkli_deger,7,değer,1,
+2026-12-11T08:46:46,7,Z3,bolge_en_buyuk_pay,14.5525,%,1,
+2026-12-11T08:46:46,7,Z3,bolge_en_dolu_bolum_ort_orani,3.4327,kat,1,"hash mod 8; dolu bölüm 4/8 · SICAK NOKTA (>1,5)"
+2026-12-11T08:46:48,7,Z3,tarih_farkli_deger,14,değer,1,
+2026-12-11T08:46:48,7,Z3,tarih_en_buyuk_pay,7.1436,%,1,
+2026-12-11T08:46:48,7,Z3,tarih_en_dolu_bolum_ort_orani,2.8573,kat,1,"hash mod 8; dolu bölüm 6/8 · SICAK NOKTA (>1,5)"
+2026-12-11T08:46:49,7,Z3,saat_farkli_deger,24,değer,1,
+2026-12-11T08:46:49,7,Z3,saat_en_buyuk_pay,4.1928,%,1,
+2026-12-11T08:46:49,7,Z3,saat_en_dolu_bolum_ort_orani,1.6659,kat,1,"hash mod 8; dolu bölüm 7/8 · SICAK NOKTA (>1,5)"
+2026-12-11T08:46:50,7,Z3,bolge_tuzlama_once,3.4327,kat,1,en dolu ÷ ortalama
+2026-12-11T08:46:50,7,Z3,bolge_tuzlama_sonra,1.6174,kat,1,anahtar = bolge#(hash(sensor_id) mod 8)
+2026-12-11T08:47:13,7,Z3,bolge_ortanca_sure_tuzsuz,2.2773,s,3,en iyi 2.23 s
+2026-12-11T08:47:13,7,Z3,bolge_ortanca_sure_tuzlu,2.8633,s,3,en iyi 2.78 s
+2026-12-11T08:47:23,7,Z3,tekrar_olay,5999,olay,1,bütün alanları aynı olan fazla kopya
+2026-12-11T08:47:23,7,Z3,ayni_anahtar_farkli_olcum,30,olay,1,"(sensor_id, olay_zamani) aynı ama ölçüm farklı — yalnızca bu ikiliyle ayıklasaydık silinecek GERÇEK olay"
+2026-12-11T08:47:23,7,Z3,tekrarsiz_sayim_sapmasi,0.2005,%,1,tekrar ayıklanmasa olay sayısı bu kadar fazla çıkardı
+2026-12-11T08:48:42,8,Z10,karantina_kayit,1165,kayıt,1,%0.039 · s3://tablolar/iot_karantina
+2026-12-11T08:48:42,8,Z10,bolge_duzeltilen,1242,kayıt,1,bolge boyut tablosundan dolduruldu
+2026-12-11T08:48:42,8,Z10,tekrar_ayiklanan,6001,kayıt,1,dropDuplicates(bütün alanlar)
+2026-12-11T08:48:42,8,Z10,temiz_kayit,2992834,kayıt,1,
+2026-12-11T08:48:44,8,Z4,delta_dosya_sayisi,14,dosya,1,s3://tablolar/iot aktif dosyalar (DESCRIBE DETAIL; gün başına 1 dosya)
+2026-12-11T08:48:44,8,Z4,delta_ort_dosya,2.6094,MB,1,
+2026-12-11T08:48:44,8,Z5,temizle_yaz_sure,31.1262,s,1,JSON oku + temizle + Delta yaz (tek tur)
+2026-12-11T08:48:47,8,Z10,karantina_sensor_id_yok,1165,kayıt,1,
+2026-12-11T08:49:02,8,Z10,anomali_TX-200_saat06,516,olay,1,T2 en yoğun model×saat
+2026-12-11T08:49:02,8,Z10,anomali_TX-200_saat13,501,olay,1,T2 en yoğun model×saat
+2026-12-11T08:49:02,8,Z10,anomali_TX-200_saat19,489,olay,1,T2 en yoğun model×saat
+2026-12-11T08:49:02,8,Z10,anomali_toplam,12160,olay,1,titresim > 1.0
+2026-12-11T08:49:02,8,Z10,kayip_sensor-117,30.79,%,1,"model KM-5, 10619 olay"
+2026-12-11T08:49:02,8,Z10,kayip_sensor-078,30.26,%,1,"model KM-5, 10701 olay"
+2026-12-11T08:49:02,8,Z10,kayip_sensor-195,30.14,%,1,"model KM-5, 10719 olay"
+2026-12-11T08:49:02,8,Z10,kayip_sensor-156,30.14,%,1,"model TX-200, 10720 olay"
+2026-12-11T08:49:02,8,Z10,kayip_sensor-182,30.05,%,1,"model SN-10, 10733 olay"
+2026-12-11T08:49:02,8,Z10,gunluk_genlik_Akdeniz,8.03,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 24.81, max 32.84)"
+2026-12-11T08:49:02,8,Z10,gunluk_genlik_Doğu_Anadolu,7.98,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 8.11, max 16.09)"
+2026-12-11T08:49:02,8,Z10,gunluk_genlik_Ege,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 22.05, max 30.06)"
+2026-12-11T08:49:02,8,Z10,gunluk_genlik_Güneydoğu,7.99,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 27.46, max 35.45)"
+2026-12-11T08:49:02,8,Z10,gunluk_genlik_Karadeniz,7.99,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 11.19, max 19.18)"
+2026-12-11T08:49:02,8,Z10,gunluk_genlik_Marmara,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 16.61, max 24.62)"
+2026-12-11T08:49:02,8,Z10,gunluk_genlik_İç_Anadolu,8.01,°C,1,"saatlik ortalamaların en yükseği − en düşüğü (min 14.3, max 22.31)"
+2026-12-11T08:49:13,8,Z5,join_sortmerge_sure,1.5453,s,5,"SortMergeJoin, plan 4 Exchange; en iyi 1.49 s; tümü [1.74, 1.49, 1.52, 1.55, 1.56]"
+2026-12-11T08:49:22,8,Z5,join_broadcast_sure,1.4154,s,5,"BroadcastHashJoin, plan 3 Exchange; en iyi 1.35 s; tümü [1.59, 1.37, 1.5, 1.42, 1.35]"
+2026-12-11T08:49:35,8,Z5,tam_join_sortmerge_sure,2.7604,s,3,filtresiz join; en iyi 2.75 s
+2026-12-11T08:49:41,8,Z5,tam_join_broadcast_sure,1.4696,s,3,filtresiz join; en iyi 1.43 s
+2026-12-11T08:50:37,10,Z7,delta_surum_once,1,sürüm,1,
+2026-12-11T08:50:37,10,Z7,delta_surum_sonra,2,sürüm,1,UPDATE supheli = true WHERE sicaklik > 70
+2026-12-11T08:50:37,10,Z7,supheli_yeni_surum,221,kayıt,1,
+2026-12-11T08:50:37,10,Z7,supheli_eski_surum_versionAsOf,0,kayıt,1,versionAsOf 1
+2026-12-11T08:50:38,10,Z7,eski_surum_satir,2992834,satır,1,
+2026-12-11T08:56:21,9,Z6,mongo_sensor_gunluk_belge,2800,belge,1,"upsert: 2800 yeni, 0 güncellenen"
+2026-12-11T08:56:21,9,Z6,mongo_sensor_belge,200,belge,1,
+2026-12-11T08:56:21,9,Z6,mongo_sensor_ort_belge,1445,bayt,1,16 MiB sınırının çok altında
+2026-12-11T08:56:24,9,Z6,E1_sensor_karti_p50,0.7901,ms,1000,
+2026-12-11T08:56:24,9,Z6,E1_sensor_karti_p99,1.2818,ms,1000,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T08:56:25,9,Z6,E2_bolge_gun_top10_p50,1.2307,ms,1000,
+2026-12-11T08:56:25,9,Z6,E2_bolge_gun_top10_p99,1.7733,ms,1000,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T10:54:08,9,Z6,E1_sensor_karti_p50,0.7914,ms,1000,
+2026-12-11T10:54:08,9,Z6,E1_sensor_karti_p99,1.2216,ms,1000,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T10:54:10,9,Z6,E2_bolge_gun_top10_p50,1.1547,ms,1000,
+2026-12-11T10:54:10,9,Z6,E2_bolge_gun_top10_p99,1.8469,ms,1000,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T10:54:11,9,Z6,E2_indekssiz_p50,4.1122,ms,300,
+2026-12-11T10:54:11,9,Z6,E2_indekssiz_p99,5.2583,ms,300,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T10:54:11,9,Z6,E2_plan_indeksli,LIMIT → FETCH → IXSCAN,-,1,"totalDocsExamined=10, totalKeysExamined=10, nReturned=10"
+2026-12-11T10:54:11,9,Z6,E2_plan_indekssiz,SORT → COLLSCAN,-,1,"totalDocsExamined=2800, totalKeysExamined=0, nReturned=10"
+2026-12-11T10:54:11,9,Z6,uyari_belge,0,belge,1,akış işinin A1 uyarıları
+2026-12-11T10:54:12,9,Z6,E3_son_uyarilar_p50,0.8088,ms,1000,
+2026-12-11T10:54:12,9,Z6,E3_son_uyarilar_p99,1.1647,ms,1000,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T11:08:11,11,Z8,wm_kart_gonderilen_uretici,17582,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
+2026-12-11T11:08:11,11,Z8,wm_kart_kafka_kayit,17618,kayıt,1,tekrarlar dahil
+2026-12-11T11:08:15,11,Z8,wm_kart_kafka_tekrar,36,kayıt,1,
+2026-12-11T11:08:15,11,Z8,wm_kart_gec_gelen,2633,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
+2026-12-11T11:08:15,11,Z8,wm_kart_kapali_pencere_beklenen,8131,olay,1,2026-12-11 10:58:00 – 2026-12-11 11:03:00
+2026-12-11T11:08:15,11,Z8,wm_kart_kapali_pencere_sayilan,8131,olay,1,
+2026-12-11T11:08:15,11,Z8,wm_kart_sayima_girmeyen,0,olay,1,%0.00
+2026-12-11T11:08:15,11,Z8,wm_kart_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
+2026-12-11T11:16:56,11,Z8,wm_gec30_gonderilen_uretici,17503,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
+2026-12-11T11:16:56,11,Z8,wm_gec30_kafka_kayit,17544,kayıt,1,tekrarlar dahil
+2026-12-11T11:17:00,11,Z8,wm_gec30_kafka_tekrar,41,kayıt,1,
+2026-12-11T11:17:00,11,Z8,wm_gec30_gec_gelen,5207,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
+2026-12-11T11:17:00,11,Z8,wm_gec30_kapali_pencere_beklenen,9712,olay,1,2026-12-11 11:07:00 – 2026-12-11 11:12:00
+2026-12-11T11:17:00,11,Z8,wm_gec30_kapali_pencere_sayilan,9712,olay,1,
+2026-12-11T11:17:00,11,Z8,wm_gec30_sayima_girmeyen,0,olay,1,%0.00
+2026-12-11T11:17:00,11,Z8,wm_gec30_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
+2026-12-11T11:43:15,9,Z6,mongo_sensor_gunluk_belge,2800,belge,1,"upsert: 2800 yeni, 0 güncellenen"
+2026-12-11T11:43:15,9,Z6,mongo_sensor_belge,200,belge,1,
+2026-12-11T11:43:15,9,Z6,mongo_sensor_ort_belge,1445,bayt,1,16 MiB sınırının çok altında
+2026-12-11T11:51:51,11,Z8,wm_kisa30_gonderilen_uretici,17477,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
+2026-12-11T11:51:51,11,Z8,wm_kisa30_kafka_kayit,17522,kayıt,1,tekrarlar dahil
+2026-12-11T11:51:55,11,Z8,wm_kisa30_kafka_tekrar,45,kayıt,1,
+2026-12-11T11:51:55,11,Z8,wm_kisa30_gec_gelen,5311,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
+2026-12-11T11:51:55,11,Z8,wm_kisa30_kapali_pencere_beklenen,15214,olay,1,2026-12-11 11:42:00 – 2026-12-11 11:49:00
+2026-12-11T11:51:55,11,Z8,wm_kisa30_kapali_pencere_sayilan,11072,olay,1,
+2026-12-11T11:51:55,11,Z8,wm_kisa30_sayima_girmeyen,4142,olay,1,%27.22
+2026-12-11T11:51:55,11,Z8,wm_kisa30_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
+2026-12-11T11:59:28,11,Z8,yeniden_baslatma_gonderilen_uretici,14552,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
+2026-12-11T11:59:28,11,Z8,yeniden_baslatma_kafka_kayit,14578,kayıt,1,tekrarlar dahil
+2026-12-11T11:59:32,11,Z8,yeniden_baslatma_kafka_tekrar,26,kayıt,1,
+2026-12-11T11:59:32,11,Z8,yeniden_baslatma_gec_gelen,2135,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
+2026-12-11T11:59:32,11,Z8,yeniden_baslatma_kapali_pencere_beklenen,7212,olay,1,2026-12-11 11:50:00 – 2026-12-11 11:55:00
+2026-12-11T11:59:32,11,Z8,yeniden_baslatma_kapali_pencere_sayilan,7212,olay,1,
+2026-12-11T11:59:32,11,Z8,yeniden_baslatma_sayima_girmeyen,0,olay,1,%0.00
+2026-12-11T11:59:32,11,Z8,yeniden_baslatma_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
+2026-12-11T12:01:28,11,Z8,uyari_pencere_sayisi,13,pencere,1,sensor-101 için uyarı veren kayan pencere
+2026-12-11T12:01:28,11,Z8,uyari_gecikmesi_en_fazla,3.64,s,13,uyarının MongoDB'ye yazıldığı an − olayın Kafka'ya ulaştığı an; kart sınırı 120 s
+2026-12-11T12:01:33,9,Z6,E1_sensor_karti_p50,0.5738,ms,1000,
+2026-12-11T12:01:33,9,Z6,E1_sensor_karti_p99,0.9088,ms,1000,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T12:01:35,9,Z6,E2_bolge_gun_top10_p50,1.0569,ms,1000,
+2026-12-11T12:01:35,9,Z6,E2_bolge_gun_top10_p99,1.3078,ms,1000,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T12:01:36,9,Z6,E2_indekssiz_p50,4.1839,ms,300,
+2026-12-11T12:01:36,9,Z6,E2_indekssiz_p99,5.6959,ms,300,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T12:01:36,9,Z6,E2_plan_indeksli,LIMIT → FETCH → IXSCAN,-,1,"totalDocsExamined=10, totalKeysExamined=10, nReturned=10"
+2026-12-11T12:01:36,9,Z6,E2_plan_indekssiz,SORT → COLLSCAN,-,1,"totalDocsExamined=2800, totalKeysExamined=0, nReturned=10"
+2026-12-11T12:01:36,9,Z6,uyari_belge,13,belge,1,akış işinin A1 uyarıları
+2026-12-11T12:01:37,9,Z6,E3_son_uyarilar_p50,1.0033,ms,1000,
+2026-12-11T12:01:37,9,Z6,E3_son_uyarilar_p99,1.364,ms,1000,senaryo sınırı p99 ≤ 200 ms
+2026-12-11T12:07:11,11,Z8,kirilma_kafka_gonderilen_uretici,8791,olay,1,üreticinin 'toplam' satırı (tekrar hariç)
+2026-12-11T12:07:11,11,Z8,kirilma_kafka_kafka_kayit,8810,kayıt,1,tekrarlar dahil
+2026-12-11T12:07:15,11,Z8,kirilma_kafka_kafka_tekrar,19,kayıt,1,
+2026-12-11T12:07:15,11,Z8,kirilma_kafka_gec_gelen,1308,olay,1,Kafka'ya olay zamanından > 20 s sonra ulaşan
+2026-12-11T12:07:15,11,Z8,kirilma_kafka_kapali_pencere_beklenen,388,olay,1,2026-12-11 12:00:00 – 2026-12-11 12:02:00
+2026-12-11T12:07:15,11,Z8,kirilma_kafka_kapali_pencere_sayilan,388,olay,1,
+2026-12-11T12:07:15,11,Z8,kirilma_kafka_sayima_girmeyen,0,olay,1,%0.00
+2026-12-11T12:07:15,11,Z8,kirilma_kafka_cift_yazilan_pencere,0,pencere,1,"aynı (pencere, bölge) birden çok kez"
+2026-12-11T12:17:48,14,Z11,tepe_50_uretici_gercek_hiz,48.8087,olay/s,1,istenen 50 olay/s
+2026-12-11T12:17:48,14,Z11,tepe_50_spark_isleme_hizi_en_yuksek,69.3,olay/s,1,A2 sorgusu processedRowsPerSecond (Spark local[4])
+2026-12-11T12:17:48,14,Z11,tepe_50_yigin_suresi_en_uzun,8.564,s,1,tetik aralığı 10 s; > 10 s ise iş geride kalır
+2026-12-11T12:17:48,14,Z11,tepe_2000_uretici_gercek_hiz,1794.5469,olay/s,1,istenen 2000 olay/s
+2026-12-11T12:17:48,14,Z11,tepe_2000_spark_isleme_hizi_en_yuksek,3756.0,olay/s,1,A2 sorgusu processedRowsPerSecond (Spark local[4])
+2026-12-11T12:17:48,14,Z11,tepe_2000_yigin_suresi_en_uzun,10.43,s,1,tetik aralığı 10 s; > 10 s ise iş geride kalır
+2026-12-11T12:17:48,14,Z11,tepe_6000_uretici_gercek_hiz,4595.5512,olay/s,1,istenen 6000 olay/s
+2026-12-11T12:17:48,14,Z11,tepe_6000_spark_isleme_hizi_en_yuksek,8583.7,olay/s,1,A2 sorgusu processedRowsPerSecond (Spark local[4])
+2026-12-11T12:17:48,14,Z11,tepe_6000_yigin_suresi_en_uzun,6.125,s,1,tetik aralığı 10 s; > 10 s ise iş geride kalır
+2026-12-11T12:17:48,14,Z11,kafka_1_bolum_uretici,243131.5,kayıt/s,1,"33.16 MB/s · kafka-producer-perf-test, acks=all, 143 B"
+2026-12-11T12:17:48,14,Z11,kafka_1_bolum_tuketici,302617.6426,kayıt/s,1,41.2696 MB/s · kafka-consumer-perf-test
+2026-12-11T12:17:48,11,Z8,uretim_bolum_sayisi,84,bölüm,1,"hesaplanan 56 görev + ~%30 pay, 12'nin katı"

@@ -39,7 +39,7 @@ toplu() {
   adim "Adım 7 · bölüm anahtarı, sıcak nokta, tuzlama (Z3)";           spark is/a3_sicak.py
   adim "Adım 8 · toplu iş + explain + join performansı (Z5, Z10)";     spark is/toplu_is.py --olcum
   adim "Adım 10 · Delta: ikinci yazma, geçmiş, zaman yolculuğu (Z7)";  spark is/a4_delta.py
-  adim "Adım 10.4 · yarıda kesme deneyi: Delta ↔ çıplak Parquet (Z7)"; ./deneyler/kesme_deneyi.sh 25
+  adim "Adım 10.4 · yarıda kesme deneyi: Delta ↔ çıplak Parquet (Z7)"; ./deneyler/kesme_deneyi.sh
   adim "Adım 9 · servis deposu: MongoDB yükleme + ölçüm (Z6)";         spark is/a5_servis.py; py analiz/servis_olc.py
   adim "Adım 8.6 · iki grafik (Z10)";                                   py analiz/grafikler.py
   adim "Adım 12 · pano (Z9)";                                           py analiz/pano.py --bir-kez
@@ -56,6 +56,8 @@ akis() {
 kirilma() { adim "Adım 14 · kırılma deneyleri (Z11)"; ./deneyler/kirilma_deneyi.sh hepsi; py analiz/tepe_olc.py; }
 
 rapor() {
+  adim "Şekil 0 · mimari şema (güncel bölüm sayısıyla)"
+  py analiz/mimari.py
   adim "Rapor: kanit/olcumler.csv → rapor/"
   py analiz/rapor_uret.py
   if command -v pandoc >/dev/null; then
@@ -72,7 +74,7 @@ case "${1:-hepsi}" in
   akis)     akis ;;
   kirilma)  kirilma ;;
   rapor)    rapor ;;
-  hepsi)    hazirlik; toplu; akis; kirilma; rapor ;;
+  hepsi)    rm -f kanit/olcumler.csv; hazirlik; toplu; akis; kirilma; rapor ;;
   *) echo "kullanım: ./calistir.sh [hazirlik|toplu|akis|kirilma|rapor|hepsi]"; exit 1 ;;
 esac
 echo; echo "✓ bitti ($(date +%H:%M:%S)) — ölçümler: kanit/olcumler.csv"

@@ -1,39 +1,43 @@
 ══ yeniden başlatma deneyi ══
 Created topic sensorler-yb.
 temizlendi: yb
-16:17:18 akış işi başladı (yb)
-16:18:52 akış işi durduruldu (yb)
-16:18:52 iş 45 sn kapalı kalıyor; üretici yazmaya devam ediyor
-16:20:17 akış işi başladı (yb)
-üretici gönderdi: 14598
-16:23:24 akış işi durduruldu (yb)
-  📏 Z8 · yeniden_baslatma_gonderilen_uretici: 14598 olay
-  📏 Z8 · yeniden_baslatma_kafka_kayit: 14626 kayıt
-  📏 Z8 · yeniden_baslatma_kafka_tekrar: 28 kayıt
-  📏 Z8 · yeniden_baslatma_gec_gelen: 2220 olay
-  📏 Z8 · yeniden_baslatma_kapali_pencere_beklenen: 5422 olay
-  📏 Z8 · yeniden_baslatma_kapali_pencere_sayilan: 5422 olay
+14:52:41 akış işi başladı (yb)
+14:54:14 akış işi durduruldu (yb)
+14:54:14 iş 45 sn kapalı kalıyor; üretici yazmaya devam ediyor
+14:55:36 akış işi başladı (yb)
+üretici gönderdi: 14552
+14:58:45 akış işi durduruldu (yb)
+  📏 Z8 · yeniden_baslatma_gonderilen_uretici: 14552 olay
+  📏 Z8 · yeniden_baslatma_kafka_kayit: 14578 kayıt
+  📏 Z8 · yeniden_baslatma_kafka_tekrar: 26 kayıt
+  📏 Z8 · yeniden_baslatma_gec_gelen: 2135 olay
+  📏 Z8 · yeniden_baslatma_kapali_pencere_beklenen: 7212 olay
+  📏 Z8 · yeniden_baslatma_kapali_pencere_sayilan: 7212 olay
   📏 Z8 · yeniden_baslatma_sayima_girmeyen: 0 olay
   📏 Z8 · yeniden_baslatma_cift_yazilan_pencere: 0 pencere
 A2 tablosunun commit geçmişi (her mikro-yığın tek commit; zaman damgalarındaki boşluk = işin kapalı kaldığı süre):
 |version|          timestamp|       operation|                                                             operationParameters|
-|     19|2026-12-10 13:22:38|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|     18|2026-12-10 13:22:33|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|     17|2026-12-10 13:22:21|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|     16|2026-12-10 13:22:09|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|     15|2026-12-10 13:21:59|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|     14|2026-12-10 13:21:47|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|     13|2026-12-10 13:21:36|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|     12|2026-12-10 13:21:24|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|     11|2026-12-10 13:21:09|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|     10|2026-12-10 13:20:55|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      9|2026-12-10 13:20:43|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      8|2026-12-10 13:20:29|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      7|2026-12-10 13:20:17|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      6|2026-12-10 13:18:41|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      5|2026-12-10 13:18:31|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      4|2026-12-10 13:18:18|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      3|2026-12-10 13:18:06|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      2|2026-12-10 13:17:54|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      1|2026-12-10 13:17:39|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
-|      0|2026-12-10 13:17:10|STREAMING UPDATE|{outputMode -> Append, queryId -> a9fb2402-cdbe-40b0-9773-f3a632587027, epoch...|
+|     23|2026-12-11 11:58:00|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     22|2026-12-11 11:57:53|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     21|2026-12-11 11:57:44|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     20|2026-12-11 11:57:32|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     19|2026-12-11 11:57:21|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     18|2026-12-11 11:57:05|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     17|2026-12-11 11:56:57|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     16|2026-12-11 11:56:48|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     15|2026-12-11 11:56:38|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     14|2026-12-11 11:56:28|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     13|2026-12-11 11:56:21|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     12|2026-12-11 11:56:11|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     11|2026-12-11 11:56:04|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|     10|2026-12-11 11:55:49|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      9|2026-12-11 11:55:38|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      8|2026-12-11 11:54:07|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      7|2026-12-11 11:53:59|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      6|2026-12-11 11:53:50|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      5|2026-12-11 11:53:40|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      4|2026-12-11 11:53:29|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      3|2026-12-11 11:53:19|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      2|2026-12-11 11:53:10|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      1|2026-12-11 11:53:01|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|
+|      0|2026-12-11 11:52:31|STREAMING UPDATE|{outputMode -> Append, queryId -> 6cb7b994-d949-4aca-9a8e-ad88f3147793, epoch...|

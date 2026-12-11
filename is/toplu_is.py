@@ -67,8 +67,10 @@ olcum_yaz("8", "Z10", "karantina_kayit", k_sayi, "kayıt", aciklama=f"%{100*k_sa
 olcum_yaz("8", "Z10", "bolge_duzeltilen", bolgesiz, "kayıt", aciklama="bolge boyut tablosundan dolduruldu")
 olcum_yaz("8", "Z10", "tekrar_ayiklanan", ham_sayi - k_sayi - temiz_sayi, "kayıt", aciklama="dropDuplicates(bütün alanlar)")
 olcum_yaz("8", "Z10", "temiz_kayit", temiz_sayi, "kayıt")
-bayt, dosya = s3_boyut(spark, TABLO)
-olcum_yaz("8", "Z4", "delta_dosya_sayisi", dosya, "dosya", aciklama="s3://tablolar/iot (gün başına 1 dosya)")
+detay = spark.sql(f"DESCRIBE DETAIL delta.`{TABLO}`").first()
+dosya = int(detay["numFiles"])
+bayt = int(detay["sizeInBytes"])
+olcum_yaz("8", "Z4", "delta_dosya_sayisi", dosya, "dosya", aciklama="s3://tablolar/iot aktif dosyalar (DESCRIBE DETAIL; gün başına 1 dosya)")
 olcum_yaz("8", "Z4", "delta_ort_dosya", bayt / max(dosya, 1) / 1e6, "MB")
 olcum_yaz("8", "Z5", "temizle_yaz_sure", yazma, "s", aciklama="JSON oku + temizle + Delta yaz (tek tur)")
 for r in spark.read.format("delta").load(KARANTINA).groupBy("neden").count().collect():
@@ -157,7 +159,7 @@ if a.olcum:
         spark.conf.set("spark.sql.autoBroadcastJoinThreshold", esik)
         plan = plan_yaz(t2_anomali(), f"explain-join-{ad}.txt")
         strateji = "BroadcastHashJoin" if "BroadcastHashJoin" in plan else ("SortMergeJoin" if "SortMergeJoin" in plan else "?")
-        exch = plan.count("Exchange")
+        exch = sum(1 for l in plan.splitlines() if "Exchange (" in l and not l.startswith("("))
         med, eniyi, s = olc(lambda: t2_anomali().collect(), tekrar=5)
         olcum_yaz("8", "Z5", f"join_{ad}_sure", med, "s", tekrar=5,
                   aciklama=f"{strateji}, plan {exch} Exchange; en iyi {eniyi:.2f} s; tümü {[round(x,2) for x in s]}")

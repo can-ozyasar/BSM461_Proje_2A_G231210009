@@ -1,9 +1,17 @@
 # -*- coding: utf-8 -*-
 """Şekil 0 · doldurulmuş omurga şeması → kanit/mimari.png  (docker compose exec araclar python analiz/mimari.py)"""
+import csv, os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
+
+uretim_bolum = "48"
+if os.path.exists("/kit/kanit/olcumler.csv"):
+    with open("/kit/kanit/olcumler.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("olcum") == "uretim_bolum_sayisi":
+                uretim_bolum = str(int(float(r["deger"])))
 
 fig, ax = plt.subplots(figsize=(16, 6.2)); ax.set_xlim(0, 16); ax.set_ylim(0, 6.2); ax.axis("off")
 R = "#dce6f2"; T = "#fbe5d6"; G = "#e2efda"
@@ -25,10 +33,10 @@ y = 3.6; h = 2.3; w = 2.35
 kutular = [
     (0.1, "Olay kaynağı", "200 sensör\n(araclar/uretici.py)\nsıcaklık · nem · titreşim", R),
     (2.75, "Toplama", "uretici.py\nconfluent-kafka 2.6.1\nacks=all · idempotent\nanahtar = sensor_id", R),
-    (5.4, "Günlük / Kuyruk", "Kafka 4.0.0 (KRaft)\nkonu 'sensorler'\nkit: 12 bölüm, RF=1\nüretim: 48 bölüm, RF=3", R),
+    (5.4, "Günlük / Kuyruk", f"Kafka 4.0.0 (KRaft)\nkonu 'sensorler'\nkit: 12 bölüm, RF=1\nüretim: {uretim_bolum} bölüm, RF=3", R),
     (8.05, "Akış işleme", "Spark 3.5.3 Structured\nStreaming (akis_is.py)\nA1 kayan 10/1 dk · update\nA2 sabit 1 dk · dedup\nwatermark 2 dk 30 sn", T),
     (10.7, "Servis deposu", "MongoDB 7.0\niot.uyari · iot.sensor\niot.sensor_gunluk\n+ Delta: tablolar/akis_*", G),
-    (13.35, "Sunum", "analiz/pano.py\n(matplotlib 3.9)\n30 sn'de bir yenilenir\n+ grafikler (Şekil 1–2)", G),
+    (13.35, "Sunum", "analiz/pano.py\n(matplotlib 3.9)\n30 sn'de bir yenilenir\n+ grafikler (T1, T2)", G),
 ]
 for x, b, a, r in kutular:
     kutu(x, y, w, h, b, a, r)

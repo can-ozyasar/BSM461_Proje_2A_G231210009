@@ -16,72 +16,72 @@ AdaptiveSparkPlan (14)
 
 
 (1) Scan parquet 
-Output [4]: [sensor_id#3757, olay_zamani#3758, titresim#3762, tarih#3763]
+Output [4]: [sensor_id#2968, olay_zamani#2969, titresim#2973, tarih#2974]
 Batched: true
 Location: PreparedDeltaFileIndex [s3a://tablolar/iot]
 PushedFilters: [IsNotNull(titresim), GreaterThan(titresim,1.0), IsNotNull(sensor_id)]
 ReadSchema: struct<sensor_id:string,olay_zamani:timestamp,titresim:double>
 
 (2) Filter
-Input [4]: [sensor_id#3757, olay_zamani#3758, titresim#3762, tarih#3763]
-Condition : ((isnotnull(titresim#3762) AND (titresim#3762 > 1.0)) AND isnotnull(sensor_id#3757))
+Input [4]: [sensor_id#2968, olay_zamani#2969, titresim#2973, tarih#2974]
+Condition : ((isnotnull(titresim#2973) AND (titresim#2973 > 1.0)) AND isnotnull(sensor_id#2968))
 
 (3) Project
-Output [2]: [sensor_id#3757, olay_zamani#3758]
-Input [4]: [sensor_id#3757, olay_zamani#3758, titresim#3762, tarih#3763]
+Output [2]: [sensor_id#2968, olay_zamani#2969]
+Input [4]: [sensor_id#2968, olay_zamani#2969, titresim#2973, tarih#2974]
 
 (4) Scan csv 
-Output [2]: [sensor_id#3790, model#3792]
+Output [2]: [sensor_id#2999, model#3001]
 Batched: false
 Location: InMemoryFileIndex [s3a://ham/boyut/iot/sensorler.csv]
 PushedFilters: [IsNotNull(sensor_id)]
 ReadSchema: struct<sensor_id:string,model:string>
 
 (5) Filter
-Input [2]: [sensor_id#3790, model#3792]
-Condition : isnotnull(sensor_id#3790)
+Input [2]: [sensor_id#2999, model#3001]
+Condition : isnotnull(sensor_id#2999)
 
 (6) BroadcastExchange
-Input [2]: [sensor_id#3790, model#3792]
-Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1071]
+Input [2]: [sensor_id#2999, model#3001]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=873]
 
 (7) BroadcastHashJoin
-Left keys [1]: [sensor_id#3757]
-Right keys [1]: [sensor_id#3790]
+Left keys [1]: [sensor_id#2968]
+Right keys [1]: [sensor_id#2999]
 Join type: Inner
 Join condition: None
 
 (8) Project
-Output [2]: [model#3792, hour(from_utc_timestamp(olay_zamani#3758, Europe/Istanbul), Some(Etc/UTC)) AS tr_saat#3807]
-Input [4]: [sensor_id#3757, olay_zamani#3758, sensor_id#3790, model#3792]
+Output [2]: [model#3001, hour(from_utc_timestamp(olay_zamani#2969, Europe/Istanbul), Some(Etc/UTC)) AS tr_saat#3016]
+Input [4]: [sensor_id#2968, olay_zamani#2969, sensor_id#2999, model#3001]
 
 (9) HashAggregate
-Input [2]: [model#3792, tr_saat#3807]
-Keys [2]: [model#3792, tr_saat#3807]
+Input [2]: [model#3001, tr_saat#3016]
+Keys [2]: [model#3001, tr_saat#3016]
 Functions [1]: [partial_count(1)]
-Aggregate Attributes [1]: [count#3898L]
-Results [3]: [model#3792, tr_saat#3807, count#3899L]
+Aggregate Attributes [1]: [count#3107L]
+Results [3]: [model#3001, tr_saat#3016, count#3108L]
 
 (10) Exchange
-Input [3]: [model#3792, tr_saat#3807, count#3899L]
-Arguments: hashpartitioning(model#3792, tr_saat#3807, 8), ENSURE_REQUIREMENTS, [plan_id=1076]
+Input [3]: [model#3001, tr_saat#3016, count#3108L]
+Arguments: hashpartitioning(model#3001, tr_saat#3016, 8), ENSURE_REQUIREMENTS, [plan_id=878]
 
 (11) HashAggregate
-Input [3]: [model#3792, tr_saat#3807, count#3899L]
-Keys [2]: [model#3792, tr_saat#3807]
+Input [3]: [model#3001, tr_saat#3016, count#3108L]
+Keys [2]: [model#3001, tr_saat#3016]
 Functions [1]: [count(1)]
-Aggregate Attributes [1]: [count(1)#3816L]
-Results [3]: [model#3792, tr_saat#3807, count(1)#3816L AS anomali#3817L]
+Aggregate Attributes [1]: [count(1)#3025L]
+Results [3]: [model#3001, tr_saat#3016, count(1)#3025L AS anomali#3026L]
 
 (12) Exchange
-Input [3]: [model#3792, tr_saat#3807, anomali#3817L]
-Arguments: rangepartitioning(anomali#3817L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=1079]
+Input [3]: [model#3001, tr_saat#3016, anomali#3026L]
+Arguments: rangepartitioning(anomali#3026L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=881]
 
 (13) Sort
-Input [3]: [model#3792, tr_saat#3807, anomali#3817L]
-Arguments: [anomali#3817L DESC NULLS LAST], true, 0
+Input [3]: [model#3001, tr_saat#3016, anomali#3026L]
+Arguments: [anomali#3026L DESC NULLS LAST], true, 0
 
 (14) AdaptiveSparkPlan
-Output [3]: [model#3792, tr_saat#3807, anomali#3817L]
+Output [3]: [model#3001, tr_saat#3016, anomali#3026L]
 Arguments: isFinalPlan=false
 

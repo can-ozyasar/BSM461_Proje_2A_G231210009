@@ -2,33 +2,33 @@
 Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
 Created topic sensorler-tepe.
 temizlendi: tepe
-19:52:19 akış işi başladı (tepe)
-✓ toplam 2.910 olay
-üretici: istenen 50 olay/s × 60 s; geçen süre 61.0 s
+15:12:53 akış işi başladı (tepe)
+✓ toplam 2.909 olay
+üretici: istenen 50 olay/s × 60 s; geçen süre 59.6 s
 ── akış işinin son mikro-yığınları (50 olay/s) ──
-ILERLEME {"sorgu": "A2_bolge", "yigin": 1, "satir": 486, "girdi_hizi": 48.5, "isleme_hizi": 23.6, "yigin_ms": 20581, "watermark": "1970-01-01T00:00:00.000Z"}
-ILERLEME {"sorgu": "A2_bolge", "yigin": 2, "satir": 973, "girdi_hizi": 47.1, "isleme_hizi": 74.9, "yigin_ms": 12990, "watermark": "2026-12-10T16:49:59.963Z"}
-ILERLEME {"sorgu": "A2_bolge", "yigin": 3, "satir": 634, "girdi_hizi": 48.8, "isleme_hizi": 59.2, "yigin_ms": 10706, "watermark": "2026-12-10T16:50:20.056Z"}
-ILERLEME {"sorgu": "A2_bolge", "yigin": 4, "satir": 536, "girdi_hizi": 50.1, "isleme_hizi": 42.6, "yigin_ms": 12570, "watermark": "2026-12-10T16:50:33.094Z"}
-✓ toplam 116.638 olay
-üretici: istenen 2000 olay/s × 60 s; geçen süre 68.5 s
+ILERLEME {"sorgu": "A2_bolge", "yigin": 3, "satir": 437, "girdi_hizi": 49.1, "isleme_hizi": 51.0, "yigin_ms": 8564, "watermark": "2026-12-11T12:10:40.828Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 4, "satir": 488, "girdi_hizi": 50.8, "isleme_hizi": 58.5, "yigin_ms": 8337, "watermark": "2026-12-11T12:10:49.862Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 5, "satir": 485, "girdi_hizi": 48.5, "isleme_hizi": 69.3, "yigin_ms": 7000, "watermark": "2026-12-11T12:10:59.893Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 6, "satir": 489, "girdi_hizi": 48.9, "isleme_hizi": 68.2, "yigin_ms": 7167, "watermark": "2026-12-11T12:11:09.926Z"}
+✓ toplam 116.825 olay
+üretici: istenen 2000 olay/s × 60 s; geçen süre 65.1 s
 ── akış işinin son mikro-yığınları (2000 olay/s) ──
-ILERLEME {"sorgu": "A2_bolge", "yigin": 8, "satir": 17516, "girdi_hizi": 1751.4, "isleme_hizi": 1852.2, "yigin_ms": 9457, "watermark": "2026-12-10T16:51:19.982Z"}
-ILERLEME {"sorgu": "A2_bolge", "yigin": 9, "satir": 17511, "girdi_hizi": 1751.3, "isleme_hizi": 1570.4, "yigin_ms": 11151, "watermark": "2026-12-10T16:51:29.734Z"}
-ILERLEME {"sorgu": "A2_bolge", "yigin": 10, "satir": 19496, "girdi_hizi": 1747.0, "isleme_hizi": 1186.8, "yigin_ms": 16428, "watermark": "2026-12-10T16:51:39.524Z"}
-ILERLEME {"sorgu": "A2_bolge", "yigin": 11, "satir": 29217, "girdi_hizi": 1778.1, "isleme_hizi": 1491.5, "yigin_ms": 19589, "watermark": "2026-12-10T16:51:50.812Z"}
-✓ toplam 349.885 olay
-üretici: istenen 6000 olay/s × 60 s; geçen süre 92.6 s
+ILERLEME {"sorgu": "A2_bolge", "yigin": 10, "satir": 17545, "girdi_hizi": 1754.3, "isleme_hizi": 2141.7, "yigin_ms": 8192, "watermark": "2026-12-11T12:11:49.981Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 12, "satir": 17552, "girdi_hizi": 1755.0, "isleme_hizi": 3545.9, "yigin_ms": 4950, "watermark": "2026-12-11T12:12:09.724Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 14, "satir": 17567, "girdi_hizi": 1756.5, "isleme_hizi": 3756.0, "yigin_ms": 4677, "watermark": "2026-12-11T12:12:29.513Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 15, "satir": 15638, "girdi_hizi": 1564.0, "isleme_hizi": 1499.3, "yigin_ms": 10430, "watermark": "2026-12-11T12:12:39.342Z"}
+✓ toplam 350.181 olay
+üretici: istenen 6000 olay/s × 60 s; geçen süre 76.2 s
 ── akış işinin son mikro-yığınları (6000 olay/s) ──
-ILERLEME {"sorgu": "A2_bolge", "yigin": 10, "satir": 19496, "girdi_hizi": 1747.0, "isleme_hizi": 1186.8, "yigin_ms": 16428, "watermark": "2026-12-10T16:51:39.524Z"}
-ILERLEME {"sorgu": "A2_bolge", "yigin": 11, "satir": 29217, "girdi_hizi": 1778.1, "isleme_hizi": 1491.5, "yigin_ms": 19589, "watermark": "2026-12-10T16:51:50.812Z"}
-ILERLEME {"sorgu": "A2_bolge", "yigin": 12, "satir": 19472, "girdi_hizi": 993.9, "isleme_hizi": 757.5, "yigin_ms": 25707, "watermark": "2026-12-10T16:52:07.347Z"}
-ILERLEME {"sorgu": "A2_bolge", "yigin": 13, "satir": 35068, "girdi_hizi": 1363.7, "isleme_hizi": 494.0, "yigin_ms": 70984, "watermark": "2026-12-10T16:52:18.527Z"}
-19:57:14 akış işi durduruldu (tepe)
+ILERLEME {"sorgu": "A2_bolge", "yigin": 22, "satir": 46764, "girdi_hizi": 4676.9, "isleme_hizi": 8583.7, "yigin_ms": 5448, "watermark": "2026-12-11T12:13:49.662Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 23, "satir": 44076, "girdi_hizi": 4407.6, "isleme_hizi": 7196.1, "yigin_ms": 6125, "watermark": "2026-12-11T12:13:59.921Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 24, "satir": 43581, "girdi_hizi": 4357.7, "isleme_hizi": 7824.2, "yigin_ms": 5570, "watermark": "2026-12-11T12:14:10.003Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 25, "satir": 23377, "girdi_hizi": 2337.9, "isleme_hizi": 4658.6, "yigin_ms": 5018, "watermark": "2026-12-11T12:14:19.012Z"}
+15:17:17 akış işi durduruldu (tepe)
 ── Tek bölümün kapasitesi (Kafka'nın kendi araçlarıyla; 143 B'lık kayıt = ölçülen olay boyutu) ──
 Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
 üretici (acks=all, 1 bölüm, 2.000.000 kayıt):
-2000000 records sent, 111203.8 records/sec (15.17 MB/sec), 1711.34 ms avg latency, 4762.00 ms max latency, 1373 ms 50th, 4083 ms 95th, 4712 ms 99th, 4755 ms 99.9th.
+2000000 records sent, 243131.5 records/sec (33.16 MB/sec), 460.01 ms avg latency, 1349.00 ms max latency, 399 ms 50th, 1209 ms 95th, 1340 ms 99th, 1348 ms 99.9th.
 tüketici (1 bölüm):
 start.time, end.time, data.consumed.in.MB, MB.sec, data.consumed.in.nMsg, nMsg.sec, rebalance.time.ms, fetch.time.ms, fetch.MB.sec, fetch.nMsg.sec
-2026-12-10 16:57:47:411, 2026-12-10 16:57:53:896, 272.7509, 42.0587, 2000000, 308404.0093, 4394, 2091, 130.4404, 956480.1530
+2026-12-11 12:17:40:419, 2026-12-11 12:17:47:028, 272.7509, 41.2696, 2000000, 302617.6426, 4106, 2503, 108.9696, 799041.1506

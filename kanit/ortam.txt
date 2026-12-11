@@ -1,10 +1,10 @@
 ── Kapsayıcılar ─────────────────────────────────────────────
-NAME             IMAGE                                                COMMAND                  SERVICE   CREATED        STATUS                 PORTS
-bsm461-araclar   bsm461-araclar:3                                     "sleep infinity"         araclar   11 hours ago   Up 11 hours            
-bsm461-kafka     apache/kafka:4.0.0                                   "/__cacert_entrypoin…"   kafka     30 hours ago   Up 4 hours (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
-bsm461-mongo     mongo:7.0                                            "docker-entrypoint.s…"   mongo     30 hours ago   Up 30 hours            0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
-bsm461-s3        chrislusf/seaweedfs:4.48                             "/entrypoint.sh serv…"   s3        29 hours ago   Up 4 hours (healthy)   0.0.0.0:8333->8333/tcp, [::]:8333->8333/tcp
-bsm461-spark     apache/spark:3.5.3-scala2.12-java17-python3-ubuntu   "/opt/entrypoint.sh …"   spark     30 hours ago   Up 30 hours            0.0.0.0:4040->4040/tcp, [::]:4040->4040/tcp
+NAME             IMAGE                                                                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+bsm461-araclar   sha256:3683bf5be3dff128bfb2afb5d15f9f0a53ec57a2263603c0a49e893fb61f3e0f   "sleep infinity"         araclar   8 minutes ago    Up 8 minutes              
+bsm461-kafka     apache/kafka:4.0.0                                                        "/__cacert_entrypoin…"   kafka     10 minutes ago   Up 10 minutes (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+bsm461-mongo     mongo:7.0                                                                 "docker-entrypoint.s…"   mongo     8 minutes ago    Up 8 minutes              0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+bsm461-s3        chrislusf/seaweedfs:4.48                                                  "/entrypoint.sh serv…"   s3        27 seconds ago   Up 16 seconds (healthy)   7333/tcp, 8080/tcp, 8888/tcp, 9333/tcp, 18080/tcp, 18888/tcp, 19333/tcp, 0.0.0.0:8333->8333/tcp, [::]:8333->8333/tcp
+bsm461-spark     apache/spark:3.5.3-scala2.12-java17-python3-ubuntu                        "/opt/entrypoint.sh …"   spark     10 minutes ago   Up 10 minutes             0.0.0.0:4040->4040/tcp, [::]:4040->4040/tcp
 
 ── Servis denemeleri ────────────────────────────────────────
 
@@ -18,6 +18,6 @@ bsm461-spark     apache/spark:3.5.3-scala2.12-java17-python3-ubuntu   "/opt/entr
 
 ── Spark denemesi (ilk seferde kütüphaneler indirilir) ──────
 ✅ Spark → S3 Parquet yazdı ve okudu (1000 satır)
-✅ Delta Lake: 4 sürüm · zaman yolculuğu (sürüm 0) 1000 satır
-✅ Spark → Kafka okudu ('kit-dogrulama' konusunda 1 mesaj)
+✅ Delta Lake: 2 sürüm · zaman yolculuğu (sürüm 0) 1000 satır
+✅ Spark → Kafka okudu ('kit-dogrulama' konusunda 2 mesaj)
 🎉 Spark tarafı çalışıyor.

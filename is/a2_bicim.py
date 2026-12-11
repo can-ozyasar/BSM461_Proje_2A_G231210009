@@ -39,16 +39,21 @@ med, eniyi, s = olc(lambda: sorgu(spark.read.schema(SEMA).json(HAM)))
 olcum_yaz("6", "Z2", "sorgu_json", med, "s", tekrar=3, aciklama=f"ortanca; en iyi {eniyi:.2f} s; tümü {[round(x,2) for x in s]}")
 
 sonuc = {}
+ham.count()   # ısınma: ilk kodeğin soğuk S3/JIT bedelini tek başına ödememesi için
 for kodek in ["snappy", "zstd", "gzip"]:
     yol = f"{ISLENMIS}/bicim_{kodek}"
-    t0 = time.perf_counter()
-    ham.write.mode("overwrite").option("compression", kodek).partitionBy("tarih").parquet(yol)
-    yazma = time.perf_counter() - t0
+    yazma_sureleri = []
+    for _ in range(3):
+        t0 = time.perf_counter()
+        ham.write.mode("overwrite").option("compression", kodek).partitionBy("tarih").parquet(yol)
+        yazma_sureleri.append(time.perf_counter() - t0)
+    yazma_sureleri.sort()
+    yazma = yazma_sureleri[1]   # 3 tekrarın ortancası
     bayt, dosya = s3_boyut(spark, yol)
     med, eniyi, s = olc(lambda: sorgu(spark.read.parquet(yol)))
     sonuc[kodek] = (bayt, yazma, med)
     olcum_yaz("6", "Z2", f"parquet_{kodek}_boyut", bayt, "bayt", aciklama=f"{dosya} dosya")
-    olcum_yaz("6", "Z2", f"parquet_{kodek}_yazma", yazma, "s", aciklama="JSON okuma + dönüştürme dahil (tek tur)")
+    olcum_yaz("6", "Z2", f"parquet_{kodek}_yazma", yazma, "s", tekrar=3, aciklama=f"JSON okuma + dönüştürme dahil; ortanca, en iyi {yazma_sureleri[0]:.2f} s")
     olcum_yaz("6", "Z2", f"sorgu_parquet_{kodek}", med, "s", tekrar=3, aciklama=f"ortanca; en iyi {eniyi:.2f} s")
     olcum_yaz("6", "Z2", f"json_parquet_oran_{kodek}", json_bayt / bayt, "kat", aciklama="JSON boyutu ÷ Parquet boyutu")
 

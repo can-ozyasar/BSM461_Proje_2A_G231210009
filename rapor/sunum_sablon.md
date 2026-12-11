@@ -1,13 +1,14 @@
 ---
 title: "IoT sensör telemetrisi — uçtan uca büyük veri hattı"
-subtitle: "BSM 461 · Grup G231210009 · Şube 2A · Şablon 3"
+subtitle: "BSM 461 · Grup G231210009 · Şube 2A · Şablon 3 · Muhammed Can Özyaşar & Gökçe Çiçek Yağmur"
 ---
 
 # Omurga şeması (0–2 dk)
 
 ![](../kanit/mimari.png)
 
-- Kit: tek broker RF=1, tek S3, Spark local → üretim: 3 broker RF=3 + `min.insync.replicas=2`, çok AZ'li S3, küme
+- **Grup G231210009 (Şube 2A · Şablon 3 IoT):** Muhammed Can Özyaşar (`G231210009`) · Gökçe Çiçek Yağmur (`B221210019`)
+- Kit: tek broker RF=1, tek S3, Spark `local[4]` → üretim: 3 broker RF=3 + `min.insync.replicas=2`, çok AZ'li S3, dağıtık küme
 - Kart: 60.000 olay/s (tepe 120.000) · uyarı ≤ 120 s · %15 geç ≤ 2 dk · **kayıp 0** · 30 gün · p99 ≤ 200 ms
 
 # Karar 1 — watermark 2 dk 30 sn (2–5 dk)
@@ -40,7 +41,7 @@ subtitle: "BSM 461 · Grup G231210009 · Şube 2A · Şablon 3"
 - Akış işi `kill -9` + yeniden başlatma → kayıp {{yeniden_baslatma_sayima_girmeyen|n}}, çift yazım {{yeniden_baslatma_cift_yazilan_pencere|n}} (**tam bir kez**)
 - Yazma ortasında kesme → Delta eski sürümü okur, çıplak Parquet okunamaz
 - S3 120 sn durdu → toplu iş hata vermeden asılı kaldı, S3 gelince bitti (sessiz kırılma)
-- Tepe yük: kitte Spark ≈ {{tepe_6000_spark_isleme_hizi_en_yuksek|n}} olay/s; kartın tepesi {{tepe_hiz|n}} → üretimde 48 bölüm + küme
+- Tepe yük: kitte Spark ≈ {{tepe_6000_spark_isleme_hizi_en_yuksek|n}} olay/s; kartın tepesi {{tepe_hiz|n}} → üretimde {{uretim_bolum_sayisi|n}} bölüm + küme
 - Asıl risk: gecikmenin üst sınırı 2 dk'yı aşarsa watermark kaybeder
 
 # Analizden bir bulgu (9–10 dk)

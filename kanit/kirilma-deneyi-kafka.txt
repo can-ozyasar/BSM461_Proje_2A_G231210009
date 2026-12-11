@@ -1,33 +1,33 @@
-══ Kırılma 1 · tek Kafka düğümü ölür ══ (19:38:26)
+══ Kırılma 1 · tek Kafka düğümü ölür ══ (15:01:40)
 Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
 Created topic sensorler-kirilma.
 temizlendi: kirilma
-19:39:49 akış işi başladı (kirilma)
-19:40:39 docker compose stop kafka
+15:02:26 akış işi başladı (kirilma)
+15:03:16 docker compose stop kafka
  Container bsm461-kafka Stopping 
  Container bsm461-kafka Stopped 
-19:41:26 docker compose start kafka
+15:03:57 docker compose start kafka
  Container bsm461-kafka Starting 
  Container bsm461-kafka Started 
-19:41:58 kafka yeniden sağlıklı
-üretici gönderdi: 8773
+15:04:24 kafka yeniden sağlıklı
+üretici gönderdi: 8791
 ── akış işinin durumu (çöktü mü?) ──
 akış işi HÂLÂ ÇALIŞIYOR
 ── üreticinin günlüğü (hata satırları) ──
-      1 ✓ toplam 8.773 olay
-      1 → Kafka 'sensorler-kirilma' konusuna saniyede ~50 olay · geç oranı 0.15 (en fazla 2 dk) · Ctrl+C ile dur
+      1 ✓ toplam 8.791 olay
       1 → Kafka 'sensorler-kirilma' · acks=all · idempotent=açık
-      1 %6|1796920845.454|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 55281ms in state UP)
-      1 %3|1796920894.732|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.2:29092 failed: Connection refused (after 4ms in state CONNECT)
-      1 %3|1796920888.342|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3614ms in state CONNECT, 1 identical error(s) suppressed)
-      1 %3|1796920880.452|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3534ms in state CONNECT)
-      1 %3|1796920874.924|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Temporary failure in name resolution (after 8007ms in state CONNECT)
-19:43:57 akış işi durduruldu (kirilma)
-  📏 Z8 · kirilma_kafka_gonderilen_uretici: 8773 olay
-  📏 Z8 · kirilma_kafka_kafka_kayit: 8794 kayıt
-  📏 Z8 · kirilma_kafka_kafka_tekrar: 21 kayıt
-  📏 Z8 · kirilma_kafka_gec_gelen: 1286 olay
-  📏 Z8 · kirilma_kafka_kapali_pencere_beklenen: 1032 olay
-  📏 Z8 · kirilma_kafka_kapali_pencere_sayilan: 1032 olay
+      1 → Kafka 'sensorler-kirilma' konusuna saniyede ~50 olay · geç oranı 0.15 (en fazla 2 dk) · Ctrl+C ile dur
+      1 %6|1796990596.571|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 50077ms in state UP)
+      1 %3|1796990640.638|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.24.0.3:29092 failed: Connection refused (after 1ms in state CONNECT)
+      1 %3|1796990630.649|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 11ms in state CONNECT, 5 identical error(s) suppressed)
+      1 %3|1796990597.904|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 9ms in state CONNECT)
+      1 %3|1796990596.898|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.24.0.3:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+15:06:29 akış işi durduruldu (kirilma)
+  📏 Z8 · kirilma_kafka_gonderilen_uretici: 8791 olay
+  📏 Z8 · kirilma_kafka_kafka_kayit: 8810 kayıt
+  📏 Z8 · kirilma_kafka_kafka_tekrar: 19 kayıt
+  📏 Z8 · kirilma_kafka_gec_gelen: 1308 olay
+  📏 Z8 · kirilma_kafka_kapali_pencere_beklenen: 388 olay
+  📏 Z8 · kirilma_kafka_kapali_pencere_sayilan: 388 olay
   📏 Z8 · kirilma_kafka_sayima_girmeyen: 0 olay
   📏 Z8 · kirilma_kafka_cift_yazilan_pencere: 0 pencere

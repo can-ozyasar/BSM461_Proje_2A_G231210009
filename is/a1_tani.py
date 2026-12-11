@@ -18,9 +18,11 @@ from grup import senaryo
 GRUP = __import__("os").environ.get("GRUP", "G231210009")
 
 spark = spark_ac("a1-tani")
-print("Donanım:", donanim())
-olcum_yaz("3", "ortam", "donanim", donanim(), "-")
-olcum_yaz("3", "ortam", "cekirdek", __import__("os").cpu_count(), "çekirdek", aciklama="Spark local[*] bu kadar görev çalıştırır")
+spark_cekirdek = spark.sparkContext.defaultParallelism
+donanim_bilgi = f"{donanim()}; Spark {spark.sparkContext.master}, driver {spark.conf.get('spark.driver.memory', 'varsayılan')}"
+print("Donanım:", donanim_bilgi)
+olcum_yaz("3", "ortam", "donanim", donanim_bilgi, "-")
+olcum_yaz("3", "ortam", "cekirdek", spark_cekirdek, "çekirdek", aciklama=f"Spark {spark.sparkContext.master} paralel görev sayısı")
 
 # ── 1. Boyut ve satır ──────────────────────────────────────────────────────
 bayt, dosya = s3_boyut(spark, HAM)

@@ -1,31 +1,28 @@
-%6|1796920845.454|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 55281ms in state UP)
-%3|1796920845.597|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.2:29092 failed: Connection refused (after 89ms in state CONNECT)
-%3|1796920845.859|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.2:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
-%3|1796920854.771|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Temporary failure in name resolution (after 8015ms in state CONNECT)
-%3|1796920859.361|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3589ms in state CONNECT)
-%3|1796920874.924|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Temporary failure in name resolution (after 8007ms in state CONNECT)
-%3|1796920880.452|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3534ms in state CONNECT)
-%3|1796920888.342|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3614ms in state CONNECT, 1 identical error(s) suppressed)
-%3|1796920894.732|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.2:29092 failed: Connection refused (after 4ms in state CONNECT)
+%6|1796990596.571|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 50077ms in state UP)
+%3|1796990596.653|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.24.0.3:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796990596.898|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.24.0.3:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796990597.904|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 9ms in state CONNECT)
+%3|1796990630.649|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 11ms in state CONNECT, 5 identical error(s) suppressed)
+%3|1796990640.638|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.24.0.3:29092 failed: Connection refused (after 1ms in state CONNECT)
 → Kafka 'sensorler-kirilma' · acks=all · idempotent=açık
 → Kafka 'sensorler-kirilma' konusuna saniyede ~50 olay · geç oranı 0.15 (en fazla 2 dk) · Ctrl+C ile dur
-  49 olay gönderildi
-  541 olay gönderildi
-  1.031 olay gönderildi
-  1.511 olay gönderildi
-  2.000 olay gönderildi
+  47 olay gönderildi
+  538 olay gönderildi
+  1.024 olay gönderildi
+  1.508 olay gönderildi
+  2.001 olay gönderildi
   2.045 olay gönderildi
-  2.535 olay gönderildi
-  3.018 olay gönderildi
-  3.506 olay gönderildi
-  4.041 olay gönderildi
-  4.526 olay gönderildi
-  5.016 olay gönderildi
-  5.507 olay gönderildi
-  6.047 olay gönderildi
-  6.537 olay gönderildi
-  7.025 olay gönderildi
-  7.509 olay gönderildi
-  8.045 olay gönderildi
-  8.534 olay gönderildi
-✓ toplam 8.773 olay
+  2.536 olay gönderildi
+  3.020 olay gönderildi
+  3.509 olay gönderildi
+  4.048 olay gönderildi
+  4.534 olay gönderildi
+  5.021 olay gönderildi
+  5.508 olay gönderildi
+  6.002 olay gönderildi
+  6.539 olay gönderildi
+  7.028 olay gönderildi
+  7.521 olay gönderildi
+  8.012 olay gönderildi
+  8.503 olay gönderildi
+✓ toplam 8.791 olay

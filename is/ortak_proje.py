@@ -5,7 +5,7 @@ Bütün ölçümler kanit/olcumler.csv dosyasına aynı biçimde eklenir:
   zaman, adim, bilesen, olcum, deger, birim, tekrar, aciklama
 Raporda yazılan her sayı bu dosyadan gelmelidir (yönerge 9.4: ölçülmeyen sayı = o bileşen sıfır).
 """
-import csv, os, statistics, time
+import csv, fcntl, os, statistics, time
 from datetime import datetime
 
 from pyspark.sql import SparkSession, types as T
@@ -49,14 +49,18 @@ def spark_ac(ad, **ayar):
 
 def olcum_yaz(adim, bilesen, olcum, deger, birim, tekrar=1, aciklama=""):
     os.makedirs(KANIT, exist_ok=True)
-    yeni = not os.path.exists(OLCUM_CSV)
-    with open(OLCUM_CSV, "a", newline="", encoding="utf-8") as f:
+    with open(OLCUM_CSV, "a+", newline="", encoding="utf-8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0, os.SEEK_END)
+        yeni = f.tell() == 0
         w = csv.writer(f)
         if yeni:
             w.writerow(["zaman", "adim", "bilesen", "olcum", "deger", "birim", "tekrar", "aciklama"])
         if isinstance(deger, float):
             deger = round(deger, 4)
         w.writerow([datetime.now().isoformat(timespec="seconds"), adim, bilesen, olcum, deger, birim, tekrar, aciklama])
+        f.flush()
+        fcntl.flock(f, fcntl.LOCK_UN)
     print(f"  📏 {bilesen} · {olcum}: {deger} {birim}" + (f"  (n={tekrar})" if tekrar > 1 else ""))
 
 

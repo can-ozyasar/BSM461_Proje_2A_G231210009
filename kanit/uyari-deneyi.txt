@@ -1,20 +1,20 @@
 Created topic sensorler-uyari.
 temizlendi: uyari
-16:25:35 akış işi başladı (uyari)
-16:25:36 40 olay Kafka'ya basılıyor
-  sensor-101|2026-12-10T13:13:00  anomali 4/8  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:14:00  anomali 10/20  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:15:00  anomali 16/32  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:16:00  anomali 20/40  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:17:00  anomali 20/40  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:18:00  anomali 20/40  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:19:00  anomali 20/40  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:20:00  anomali 20/40  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:21:00  anomali 20/40  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:22:00  anomali 20/40  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:23:00  anomali 16/32  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:24:00  anomali 10/20  uyarı 13:25:50.567
-  sensor-101|2026-12-10T13:25:00  anomali 4/8  uyarı 13:25:50.567
+15:00:44 akış işi başladı (uyari)
+15:00:45 40 olay Kafka'ya basılıyor
+  sensor-101|2026-12-11T11:48:00  anomali 3/6  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:49:00  anomali 9/18  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:50:00  anomali 15/30  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:51:00  anomali 20/40  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:52:00  anomali 20/40  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:53:00  anomali 20/40  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:54:00  anomali 20/40  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:55:00  anomali 20/40  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:56:00  anomali 20/40  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:57:00  anomali 20/40  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:58:00  anomali 17/34  uyarı 12:00:51.566
+  sensor-101|2026-12-11T11:59:00  anomali 11/22  uyarı 12:00:51.566
+  sensor-101|2026-12-11T12:00:00  anomali 5/10  uyarı 12:00:51.566
   📏 Z8 · uyari_pencere_sayisi: 13 pencere
-  📏 Z8 · uyari_gecikmesi_en_fazla: 11.285 s
-16:26:27 akış işi durduruldu (uyari)
+  📏 Z8 · uyari_gecikmesi_en_fazla: 3.64 s
+15:01:32 akış işi durduruldu (uyari)

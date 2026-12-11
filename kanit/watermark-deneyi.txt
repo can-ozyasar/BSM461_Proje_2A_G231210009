@@ -1,42 +1,42 @@
 ══ kart · watermark 2 minutes 30 seconds · geç oranı kart ══
 Created topic sensorler-kart.
 temizlendi: kart
-15:49:50 akış işi başladı (kart)
-üretici gönderdi: 17509
-15:57:02 akış işi durduruldu (kart)
-  📏 Z8 · wm_kart_gonderilen_uretici: 17509 olay
-  📏 Z8 · wm_kart_kafka_kayit: 17547 kayıt
-  📏 Z8 · wm_kart_kafka_tekrar: 38 kayıt
-  📏 Z8 · wm_kart_gec_gelen: 2589 olay
-  📏 Z8 · wm_kart_kapali_pencere_beklenen: 9648 olay
-  📏 Z8 · wm_kart_kapali_pencere_sayilan: 9648 olay
+14:00:23 akış işi başladı (kart)
+üretici gönderdi: 17582
+14:07:27 akış işi durduruldu (kart)
+  📏 Z8 · wm_kart_gonderilen_uretici: 17582 olay
+  📏 Z8 · wm_kart_kafka_kayit: 17618 kayıt
+  📏 Z8 · wm_kart_kafka_tekrar: 36 kayıt
+  📏 Z8 · wm_kart_gec_gelen: 2633 olay
+  📏 Z8 · wm_kart_kapali_pencere_beklenen: 8131 olay
+  📏 Z8 · wm_kart_kapali_pencere_sayilan: 8131 olay
   📏 Z8 · wm_kart_sayima_girmeyen: 0 olay
   📏 Z8 · wm_kart_cift_yazilan_pencere: 0 pencere
 ══ gec30 · watermark 2 minutes 30 seconds · geç oranı 0.3 ══
 Created topic sensorler-gec30.
 temizlendi: gec30
-15:58:48 akış işi başladı (gec30)
-üretici gönderdi: 17546
-16:05:56 akış işi durduruldu (gec30)
-  📏 Z8 · wm_gec30_gonderilen_uretici: 17546 olay
-  📏 Z8 · wm_gec30_kafka_kayit: 17581 kayıt
-  📏 Z8 · wm_gec30_kafka_tekrar: 35 kayıt
-  📏 Z8 · wm_gec30_gec_gelen: 5277 olay
-  📏 Z8 · wm_gec30_kapali_pencere_beklenen: 10386 olay
-  📏 Z8 · wm_gec30_kapali_pencere_sayilan: 10386 olay
+14:09:02 akış işi başladı (gec30)
+üretici gönderdi: 17503
+14:16:06 akış işi durduruldu (gec30)
+  📏 Z8 · wm_gec30_gonderilen_uretici: 17503 olay
+  📏 Z8 · wm_gec30_kafka_kayit: 17544 kayıt
+  📏 Z8 · wm_gec30_kafka_tekrar: 41 kayıt
+  📏 Z8 · wm_gec30_gec_gelen: 5207 olay
+  📏 Z8 · wm_gec30_kapali_pencere_beklenen: 9712 olay
+  📏 Z8 · wm_gec30_kapali_pencere_sayilan: 9712 olay
   📏 Z8 · wm_gec30_sayima_girmeyen: 0 olay
   📏 Z8 · wm_gec30_cift_yazilan_pencere: 0 pencere
 ══ kisa30 · watermark 30 seconds · geç oranı 0.3 ══
 Created topic sensorler-kisa30.
 temizlendi: kisa30
-16:08:12 akış işi başladı (kisa30)
-üretici gönderdi: 17495
-16:15:24 akış işi durduruldu (kisa30)
-  📏 Z8 · wm_kisa30_gonderilen_uretici: 17495 olay
-  📏 Z8 · wm_kisa30_kafka_kayit: 17536 kayıt
-  📏 Z8 · wm_kisa30_kafka_tekrar: 41 kayıt
-  📏 Z8 · wm_kisa30_gec_gelen: 5209 olay
-  📏 Z8 · wm_kisa30_kapali_pencere_beklenen: 14787 olay
-  📏 Z8 · wm_kisa30_kapali_pencere_sayilan: 11204 olay
-  📏 Z8 · wm_kisa30_sayima_girmeyen: 3583 olay
+14:44:03 akış işi başladı (kisa30)
+üretici gönderdi: 17477
+14:51:07 akış işi durduruldu (kisa30)
+  📏 Z8 · wm_kisa30_gonderilen_uretici: 17477 olay
+  📏 Z8 · wm_kisa30_kafka_kayit: 17522 kayıt
+  📏 Z8 · wm_kisa30_kafka_tekrar: 45 kayıt
+  📏 Z8 · wm_kisa30_gec_gelen: 5311 olay
+  📏 Z8 · wm_kisa30_kapali_pencere_beklenen: 15214 olay
+  📏 Z8 · wm_kisa30_kapali_pencere_sayilan: 11072 olay
+  📏 Z8 · wm_kisa30_sayima_girmeyen: 4142 olay
   📏 Z8 · wm_kisa30_cift_yazilan_pencere: 0 pencere

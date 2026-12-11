@@ -1,2 +1,2 @@
-indeksli: LIMIT → FETCH → IXSCAN
-indekssiz: SORT → COLLSCAN
+indeksli: LIMIT → FETCH → IXSCAN | totalDocsExamined=10 | totalKeysExamined=10 | nReturned=10 | executionTimeMillis=0
+indekssiz: SORT → COLLSCAN | totalDocsExamined=2800 | totalKeysExamined=0 | nReturned=10 | executionTimeMillis=6

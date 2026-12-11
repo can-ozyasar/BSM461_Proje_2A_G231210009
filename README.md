@@ -21,15 +21,16 @@ servis deposundan pano ile sunulur. Ayrıntılar ve gerekçeler: `rapor/rapor.md
   `.sh` dosyaları `bash\r: bad interpreter` hatası verirse: `git config core.autocrlf false` ile yeniden klonlayın ya da
   dosyaları LF satır sonuyla kaydedin. PowerShell kullanacaksanız 4. bölümdeki tek tek komutlar aynen çalışır.
 
-Başlangıç kitine göre değişiklik: `araclar/Dockerfile`'a pano/grafikler için `matplotlib` eklendi; bu yüzden
-`docker-compose.yml`'de araç imajının etiketi `bsm461-araclar:2` → `:3` yapıldı (`pull_policy: build` ile yerelde kurulur; `calistir.sh hazirlik` önce `docker compose build araclar` çalıştırır).
-Başka değişiklik yok. Spark kapsayıcısına `pymongo` çalışma anında
-`calistir.sh hazirlik` ile kurulur. Kitin `is/toplu_is.py` dosyası projenin toplu işiyle değiştirildi.
+Başlangıç kitine göre değişiklikler:
+- `araclar/Dockerfile`'a pano/grafikler için `matplotlib` eklendi; bu yüzden `docker-compose.yml`'de araç imajının etiketi `bsm461-araclar:2` → `:3` yapıldı (`pull_policy: build` ile yerelde kurulur; `calistir.sh hazirlik` önce `docker compose build araclar` çalıştırır).
+- `spark-defaults.conf`'ta yerel çalışmada tutarlı paralellik ve kararlı bellek için `spark.master local[4]`, `spark.driver.memory 2g` ve `spark.sql.shuffle.partitions 8` ayarlandı.
+- Spark kapsayıcısına `pymongo` çalışma anında `calistir.sh hazirlik` ile kurulur.
+- Kitin `is/toplu_is.py` dosyası projenin toplu işiyle değiştirildi.
 
 ## 2. Sıfırdan çalıştırma — tek komut
 
 ```bash
-git clone https://github.com/<kullanici>/BSM461_Proje_2A_G231210009.git
+git clone https://github.com/can-ozyasar/BSM461_Proje_2A_G231210009.git
 cd BSM461_Proje_2A_G231210009
 ./calistir.sh hepsi                   # ≈ 1 saat 10 dk; kanit/ ve rapor/ klasörlerini doldurur
 ```
@@ -64,9 +65,9 @@ sayımlar (satır, kusur, anomali) değişmez, süreler makineye göre değişir
 📏 Z1 · olay_basi_json: 142.84 bayt/olay
 📏 Z2 · json_parquet_oran_zstd: 11.76 kat
 📏 Z3 · bolge_en_dolu_bolum_ort_orani: 3.43 kat
-📏 Z10 · karantina_kayit: 1162 kayıt
+📏 Z10 · karantina_kayit: 1165 kayıt
 Bulgu: bütün bölgelerde sıcaklık saat 15:00 civarında en yüksek, 03:00 civarında en düşük; ...
-Bulgu: anomalilerin %35'i TX-200 modelinde ve en yoğun saat 13:00 (532 olay). ...
+Bulgu: anomalilerin %35'i TX-200 modelinde ve en yoğun saat 06:00 (516 olay). ...
 ```
 
 Kesme deneyinin beklenen sonucu (`kanit/kesme-deneyi.txt`): Delta kesmeden sonra `3.000.000 satır` okunur,

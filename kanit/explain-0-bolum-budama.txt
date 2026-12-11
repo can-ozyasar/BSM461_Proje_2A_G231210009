@@ -5,16 +5,16 @@
 
 
 (1) Scan parquet 
-Output [3]: [sensor_id#1270, sicaklik#1272, tarih#1275]
+Output [3]: [sensor_id#1367, sicaklik#1369, tarih#1372]
 Batched: true
 Location: InMemoryFileIndex [s3a://islenmis/iot/duzen_tarih_tek_dosya]
-PartitionFilters: [isnotnull(tarih#1275), (tarih#1275 = 2026-12-09)]
+PartitionFilters: [isnotnull(tarih#1372), (tarih#1372 = 2026-12-10)]
 ReadSchema: struct<sensor_id:string,sicaklik:double>
 
 (2) ColumnarToRow [codegen id : 1]
-Input [3]: [sensor_id#1270, sicaklik#1272, tarih#1275]
+Input [3]: [sensor_id#1367, sicaklik#1369, tarih#1372]
 
 (3) Project [codegen id : 1]
-Output [2]: [sensor_id#1270, sicaklik#1272]
-Input [3]: [sensor_id#1270, sicaklik#1272, tarih#1275]
+Output [2]: [sensor_id#1367, sicaklik#1369]
+Input [3]: [sensor_id#1367, sicaklik#1369, tarih#1372]
 

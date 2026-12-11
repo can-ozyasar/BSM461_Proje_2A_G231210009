@@ -52,14 +52,16 @@ def asamalar(pl):
     out, st = [], pl["queryPlanner"]["winningPlan"]
     while st:
         out.append(st.get("stage")); st = st.get("inputStage")
-    return " → ".join(out), pl.get("executionStats", {}).get("totalDocsExamined")
+    es = pl.get("executionStats", {})
+    return (" → ".join(out), es.get("totalDocsExamined"), es.get("totalKeysExamined"),
+            es.get("nReturned"), es.get("executionTimeMillis"))
 
 
 with open("/kit/kanit/mongo-explain.txt", "w", encoding="utf-8") as f:
     for ad, pl in [("indeksli", plan_var), ("indekssiz", plan_yok)]:
-        st, _ = asamalar(pl)
-        f.write(f"{ad}: {st}\n")
-        olcum_yaz("9", "Z6", f"E2_plan_{ad}", st, "-")
+        st, docs, keys, ret, ms = asamalar(pl)
+        f.write(f"{ad}: {st} | totalDocsExamined={docs} | totalKeysExamined={keys} | nReturned={ret} | executionTimeMillis={ms}\n")
+        olcum_yaz("9", "Z6", f"E2_plan_{ad}", st, "-", aciklama=f"totalDocsExamined={docs}, totalKeysExamined={keys}, nReturned={ret}")
 db.uyari.create_index([("bit", -1)])
 olcum_yaz("9", "Z6", "uyari_belge", db.uyari.count_documents({}), "belge", aciklama="akış işinin A1 uyarıları")
 olc("E3_son_uyarilar", E3)
