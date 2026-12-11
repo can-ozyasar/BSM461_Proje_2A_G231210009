@@ -1,0 +1,15 @@
+══ Kırılma 2 · toplu yazma sırasında S3 120 sn durur ══ (19:45:24)
+YAZMA BAŞLADI delta 16:45:48
+YAZMA BİTTİ delta 16:46:42
+19:47:12 docker compose stop s3
+ Container bsm461-s3 Stopping 
+ Container bsm461-s3 Stopped 
+19:49:17 120 sn sonra iş HÂLÂ ÇALIŞIYOR (asılı), hata satırı: 0
+19:49:18 docker compose start s3
+ Container bsm461-s3 Starting 
+ Container bsm461-s3 Started 
+19:50:59 iş, S3 geldikten 100 sn sonra bitti
+      1 YAZMA BİTTİ delta 16:50:57
+      1 YAZMA BAŞLADI delta 16:47:11
+── tablo okunabiliyor mu? (beklenen: üzerine yazma tamamlandıysa 12.000.000, değilse eski 3.000.000) ──
+OKUMA SONUCU delta: 12.000.000 satır

@@ -1,0 +1,201 @@
+sensor_id,olay,anomali,bolge,model,kurulum_yili,kayip_orani
+sensor-117,10645,29,Doğu Anadolu,KM-5,2019,0.3062
+sensor-078,10663,36,Ege,KM-5,2020,0.305
+sensor-156,10694,36,Akdeniz,TX-200,2020,0.303
+sensor-182,10724,42,Marmara,SN-10,2022,0.301
+sensor-195,10769,24,Güneydoğu,KM-5,2021,0.2981
+sensor-091,10793,39,Marmara,TX-100,2020,0.2965
+sensor-013,10831,25,Güneydoğu,SN-10,2024,0.294
+sensor-130,10833,31,Karadeniz,TX-100,2025,0.2939
+sensor-052,10841,36,İç Anadolu,KM-5,2019,0.2934
+sensor-143,10852,41,İç Anadolu,SN-10,2021,0.2927
+sensor-039,10862,30,Karadeniz,SN-12,2021,0.292
+sensor-169,10881,34,Ege,SN-10,2023,0.2908
+sensor-065,10954,26,Akdeniz,TX-100,2019,0.286
+sensor-026,10964,29,Doğu Anadolu,KM-5,2025,0.2854
+sensor-104,11000,248,Güneydoğu,TX-200,2023,0.283
+sensor-190,13943,43,Ege,SN-10,2022,0.0912
+sensor-133,13991,45,Marmara,SN-12,2024,0.0881
+sensor-076,14091,39,Güneydoğu,KM-5,2020,0.0815
+sensor-152,14099,51,Doğu Anadolu,SN-10,2021,0.081
+sensor-038,14100,37,İç Anadolu,TX-200,2020,0.081
+sensor-057,14111,42,Ege,KM-5,2021,0.0802
+sensor-114,14168,44,Akdeniz,KM-5,2023,0.0765
+sensor-019,14174,45,Doğu Anadolu,SN-12,2022,0.0761
+sensor-171,14181,52,İç Anadolu,SN-12,2023,0.0757
+sensor-095,14278,58,Karadeniz,TX-100,2019,0.0694
+sensor-186,15056,46,Karadeniz,SN-10,2019,0.0186
+sensor-015,15078,47,Ege,SN-10,2018,0.0172
+sensor-105,15090,355,Marmara,TX-200,2019,0.0164
+sensor-002,15137,33,Akdeniz,SN-10,2021,0.0134
+sensor-127,15139,58,Ege,KM-5,2020,0.0132
+sensor-077,15143,36,Marmara,TX-200,2024,0.013
+sensor-147,15150,45,Marmara,KM-5,2019,0.0125
+sensor-063,15152,53,Marmara,TX-200,2020,0.0124
+sensor-017,15160,47,İç Anadolu,TX-100,2020,0.0119
+sensor-008,15161,44,Ege,SN-12,2018,0.0118
+sensor-071,15177,51,Ege,KM-5,2018,0.0108
+sensor-001,15179,47,Ege,SN-12,2020,0.0106
+sensor-018,15186,47,Karadeniz,TX-100,2025,0.0102
+sensor-029,15187,51,Ege,TX-100,2023,0.0101
+sensor-163,15189,35,Akdeniz,SN-10,2020,0.01
+sensor-151,15193,51,Karadeniz,SN-10,2025,0.0097
+sensor-100,15197,339,Akdeniz,TX-200,2020,0.0095
+sensor-024,15200,38,İç Anadolu,KM-5,2021,0.0093
+sensor-028,15201,39,Marmara,KM-5,2024,0.0092
+sensor-048,15204,44,Güneydoğu,TX-200,2023,0.009
+sensor-110,15206,58,Doğu Anadolu,SN-10,2021,0.0089
+sensor-126,15212,47,Marmara,SN-10,2024,0.0085
+sensor-165,15215,33,Karadeniz,SN-12,2024,0.0083
+sensor-083,15218,29,Güneydoğu,KM-5,2025,0.0081
+sensor-014,15218,57,Marmara,SN-12,2022,0.0081
+sensor-194,15222,42,Doğu Anadolu,TX-100,2019,0.0078
+sensor-128,15223,45,Akdeniz,SN-12,2022,0.0078
+sensor-085,15226,46,Ege,SN-12,2024,0.0076
+sensor-188,15228,50,Güneydoğu,SN-10,2020,0.0074
+sensor-031,15230,46,İç Anadolu,SN-12,2025,0.0073
+sensor-178,15242,45,İç Anadolu,SN-10,2024,0.0065
+sensor-173,15244,50,Doğu Anadolu,SN-12,2021,0.0064
+sensor-066,15247,34,İç Anadolu,TX-200,2020,0.0062
+sensor-139,15252,51,Güneydoğu,KM-5,2019,0.0059
+sensor-004,15256,43,Karadeniz,KM-5,2025,0.0056
+sensor-045,15259,43,İç Anadolu,SN-10,2024,0.0054
+sensor-084,15260,35,Marmara,TX-100,2021,0.0053
+sensor-179,15264,50,Karadeniz,SN-10,2019,0.0051
+sensor-161,15264,37,Marmara,SN-12,2018,0.0051
+sensor-180,15269,49,Doğu Anadolu,TX-100,2019,0.0048
+sensor-037,15269,55,Akdeniz,SN-12,2018,0.0048
+sensor-047,15270,51,Doğu Anadolu,SN-10,2024,0.0047
+sensor-005,15271,58,Doğu Anadolu,TX-100,2018,0.0046
+sensor-185,15273,36,İç Anadolu,KM-5,2023,0.0045
+sensor-060,15275,38,Karadeniz,SN-10,2018,0.0044
+sensor-020,15276,52,Güneydoğu,SN-12,2023,0.0043
+sensor-096,15279,55,Doğu Anadolu,SN-10,2018,0.0041
+sensor-175,15283,56,Marmara,SN-10,2025,0.0038
+sensor-102,15286,361,Karadeniz,TX-200,2020,0.0037
+sensor-064,15287,50,Ege,TX-100,2023,0.0036
+sensor-113,15289,61,Ege,TX-100,2025,0.0035
+sensor-034,15289,59,Güneydoğu,SN-10,2020,0.0035
+sensor-131,15289,39,Doğu Anadolu,SN-10,2018,0.0035
+sensor-159,15289,42,Doğu Anadolu,TX-100,2021,0.0035
+sensor-153,15290,46,Güneydoğu,TX-100,2019,0.0034
+sensor-192,15290,35,İç Anadolu,KM-5,2023,0.0034
+sensor-090,15304,43,Güneydoğu,KM-5,2022,0.0025
+sensor-059,15303,51,İç Anadolu,KM-5,2023,0.0025
+sensor-046,15310,48,Karadeniz,TX-100,2022,0.0021
+sensor-184,15313,34,Akdeniz,SN-12,2018,0.0019
+sensor-172,15315,38,Karadeniz,KM-5,2024,0.0018
+sensor-009,15315,55,Akdeniz,KM-5,2021,0.0018
+sensor-089,15315,47,Doğu Anadolu,TX-200,2018,0.0018
+sensor-027,15319,36,Güneydoğu,TX-100,2021,0.0015
+sensor-023,15319,56,Akdeniz,SN-10,2020,0.0015
+sensor-006,15321,49,Güneydoğu,KM-5,2020,0.0014
+sensor-145,15324,46,Doğu Anadolu,SN-10,2019,0.0012
+sensor-120,15329,33,Ege,SN-12,2021,0.0008
+sensor-137,15329,44,Karadeniz,TX-200,2020,0.0008
+sensor-129,15334,62,İç Anadolu,TX-200,2020,0.0005
+sensor-061,15336,43,Doğu Anadolu,TX-100,2025,0.0004
+sensor-080,15336,40,İç Anadolu,SN-10,2018,0.0004
+sensor-035,15337,58,Marmara,SN-12,2024,0.0003
+sensor-118,15339,50,Güneydoğu,TX-200,2020,0.0002
+sensor-144,15342,45,Karadeniz,SN-10,2024,0.0
+sensor-082,15346,40,Doğu Anadolu,KM-5,2021,-0.0003
+sensor-022,15348,46,Ege,SN-12,2019,-0.0004
+sensor-069,15348,57,Güneydoğu,SN-10,2019,-0.0004
+sensor-062,15350,46,Güneydoğu,SN-10,2023,-0.0005
+sensor-098,15349,359,Marmara,TX-200,2019,-0.0005
+sensor-125,15351,34,Güneydoğu,SN-10,2025,-0.0006
+sensor-101,15353,363,İç Anadolu,TX-200,2025,-0.0007
+sensor-124,15355,52,Doğu Anadolu,SN-12,2019,-0.0008
+sensor-123,15358,40,Karadeniz,SN-12,2025,-0.001
+sensor-198,15358,40,Akdeniz,SN-12,2022,-0.001
+sensor-162,15359,48,Ege,SN-10,2020,-0.0011
+sensor-040,15360,52,Doğu Anadolu,KM-5,2021,-0.0012
+sensor-099,15362,389,Ege,TX-200,2025,-0.0013
+sensor-166,15364,55,Doğu Anadolu,SN-10,2018,-0.0014
+sensor-072,15364,45,Akdeniz,KM-5,2023,-0.0014
+sensor-011,15364,61,Karadeniz,TX-100,2018,-0.0014
+sensor-043,15363,44,Ege,SN-12,2022,-0.0014
+sensor-119,15368,51,Marmara,TX-200,2020,-0.0017
+sensor-181,15373,40,Güneydoğu,SN-12,2018,-0.002
+sensor-041,15375,54,Güneydoğu,TX-100,2024,-0.0022
+sensor-138,15375,37,Doğu Anadolu,TX-100,2022,-0.0022
+sensor-081,15376,51,Karadeniz,SN-10,2025,-0.0022
+sensor-051,15379,57,Akdeniz,TX-100,2019,-0.0024
+sensor-170,15381,34,Akdeniz,TX-100,2018,-0.0025
+sensor-106,15381,365,Ege,TX-200,2022,-0.0025
+sensor-158,15381,42,Karadeniz,SN-10,2020,-0.0025
+sensor-157,15388,52,İç Anadolu,TX-100,2025,-0.003
+sensor-086,15396,52,Akdeniz,TX-100,2025,-0.0035
+sensor-136,15400,32,İç Anadolu,SN-10,2023,-0.0038
+sensor-187,15408,46,Doğu Anadolu,TX-200,2018,-0.0043
+sensor-141,15410,44,Ege,SN-12,2020,-0.0044
+sensor-055,15410,45,Güneydoğu,SN-10,2024,-0.0044
+sensor-056,15411,49,Marmara,SN-12,2021,-0.0045
+sensor-112,15414,49,Marmara,SN-10,2018,-0.0047
+sensor-116,15416,54,Karadeniz,KM-5,2022,-0.0048
+sensor-146,15417,40,Güneydoğu,SN-12,2021,-0.0049
+sensor-042,15418,42,Marmara,KM-5,2021,-0.005
+sensor-007,15421,51,Marmara,TX-200,2020,-0.0051
+sensor-107,15425,43,Akdeniz,SN-12,2021,-0.0054
+sensor-176,15427,38,Ege,SN-12,2023,-0.0055
+sensor-121,15428,44,Akdeniz,KM-5,2018,-0.0056
+sensor-036,15430,42,Ege,SN-10,2020,-0.0057
+sensor-155,15431,53,Ege,TX-100,2023,-0.0058
+sensor-189,15433,44,Marmara,SN-10,2018,-0.0059
+sensor-183,15435,50,Ege,TX-100,2019,-0.0061
+sensor-073,15440,44,İç Anadolu,TX-100,2022,-0.0064
+sensor-054,15443,34,Doğu Anadolu,TX-100,2021,-0.0066
+sensor-135,15443,38,Akdeniz,KM-5,2024,-0.0066
+sensor-079,15445,50,Akdeniz,SN-10,2018,-0.0067
+sensor-087,15447,44,İç Anadolu,SN-12,2022,-0.0068
+sensor-049,15450,59,Marmara,SN-12,2018,-0.007
+sensor-164,15453,39,İç Anadolu,SN-12,2025,-0.0072
+sensor-193,15452,33,Karadeniz,TX-200,2022,-0.0072
+sensor-033,15453,43,Doğu Anadolu,TX-100,2023,-0.0072
+sensor-177,15454,47,Akdeniz,TX-200,2023,-0.0073
+sensor-025,15456,48,Karadeniz,TX-100,2018,-0.0074
+sensor-148,15457,50,Ege,KM-5,2020,-0.0075
+sensor-074,15458,40,Karadeniz,SN-10,2020,-0.0076
+sensor-142,15459,41,Akdeniz,SN-10,2023,-0.0076
+sensor-016,15463,46,Akdeniz,SN-10,2023,-0.0079
+sensor-030,15465,65,Akdeniz,KM-5,2020,-0.008
+sensor-093,15468,55,Akdeniz,KM-5,2021,-0.0082
+sensor-053,15471,52,Karadeniz,TX-100,2018,-0.0084
+sensor-010,15472,56,İç Anadolu,KM-5,2018,-0.0085
+sensor-108,15477,56,İç Anadolu,TX-100,2019,-0.0088
+sensor-150,15480,40,İç Anadolu,TX-100,2023,-0.009
+sensor-154,15488,42,Marmara,SN-12,2021,-0.0095
+sensor-167,15492,36,Güneydoğu,SN-12,2018,-0.0098
+sensor-168,15493,32,Marmara,SN-12,2020,-0.0098
+sensor-088,15496,43,Karadeniz,TX-100,2024,-0.01
+sensor-092,15495,43,Ege,SN-10,2023,-0.01
+sensor-032,15497,47,Karadeniz,SN-12,2019,-0.0101
+sensor-109,15498,60,Karadeniz,KM-5,2021,-0.0102
+sensor-140,15505,45,Marmara,KM-5,2020,-0.0106
+sensor-196,15507,49,Marmara,SN-10,2021,-0.0108
+sensor-122,15510,44,İç Anadolu,SN-10,2020,-0.011
+sensor-070,15515,45,Marmara,KM-5,2019,-0.0113
+sensor-149,15515,53,Akdeniz,KM-5,2022,-0.0113
+sensor-199,15516,47,İç Anadolu,SN-12,2018,-0.0113
+sensor-094,15517,52,İç Anadolu,TX-100,2018,-0.0114
+sensor-058,15532,36,Akdeniz,SN-10,2018,-0.0124
+sensor-012,15537,62,Doğu Anadolu,SN-12,2023,-0.0127
+sensor-068,15540,39,Doğu Anadolu,SN-12,2022,-0.0129
+sensor-075,15543,45,Doğu Anadolu,TX-100,2020,-0.0131
+sensor-067,15548,51,Karadeniz,SN-12,2022,-0.0134
+sensor-134,15551,45,Ege,SN-10,2019,-0.0136
+sensor-174,15552,56,Güneydoğu,SN-12,2019,-0.0137
+sensor-111,15561,66,Güneydoğu,KM-5,2025,-0.0143
+sensor-003,15566,38,İç Anadolu,SN-12,2024,-0.0146
+sensor-191,15573,37,Akdeniz,KM-5,2022,-0.0151
+sensor-160,15582,56,Güneydoğu,SN-10,2021,-0.0156
+sensor-044,15593,47,Akdeniz,SN-12,2018,-0.0164
+sensor-097,15606,366,Güneydoğu,TX-200,2019,-0.0172
+sensor-115,15606,42,İç Anadolu,SN-12,2024,-0.0172
+sensor-103,15615,347,Doğu Anadolu,TX-200,2021,-0.0178
+sensor-050,15615,46,Ege,SN-10,2018,-0.0178
+sensor-132,15644,47,Güneydoğu,KM-5,2025,-0.0197
+sensor-200,15646,62,Karadeniz,SN-10,2023,-0.0198
+sensor-197,15676,60,Ege,TX-100,2019,-0.0218
+sensor-021,15712,59,Marmara,KM-5,2018,-0.0241

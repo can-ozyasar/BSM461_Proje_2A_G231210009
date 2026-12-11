@@ -1,0 +1,43 @@
+16:39:26 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+16:39:31 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+▶ akış işi çalışıyor · konu=sensorler-kirilma · watermark=2 minutes 30 seconds · çıktı=delta · etiket=kirilma
+16:39:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 17970 milliseconds
+16:39:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 14727 milliseconds
+ILERLEME {"sorgu": "A1_uyari", "yigin": 0, "satir": 0, "girdi_hizi": 0, "isleme_hizi": 0, "yigin_ms": 17944, "watermark": "1970-01-01T00:00:00.000Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 0, "satir": 0, "girdi_hizi": 0, "isleme_hizi": 0, "yigin_ms": 14725, "watermark": "1970-01-01T00:00:00.000Z"}
+16:40:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 26572 milliseconds
+16:40:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 31988 milliseconds
+ILERLEME {"sorgu": "A1_uyari", "yigin": 1, "satir": 492, "girdi_hizi": 49.2, "isleme_hizi": 15.4, "yigin_ms": 31985, "watermark": "1970-01-01T00:00:00.000Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 1, "satir": 492, "girdi_hizi": 49.2, "isleme_hizi": 18.5, "yigin_ms": 26567, "watermark": "1970-01-01T00:00:00.000Z"}
+16:40:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 19290 milliseconds
+ILERLEME {"sorgu": "A2_bolge", "yigin": 2, "satir": 1317, "girdi_hizi": 49.6, "isleme_hizi": 68.3, "yigin_ms": 19287, "watermark": "2026-12-10T16:37:29.194Z"}
+16:41:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 84144 milliseconds
+ILERLEME {"sorgu": "A1_uyari", "yigin": 2, "satir": 1560, "girdi_hizi": 48.8, "isleme_hizi": 18.5, "yigin_ms": 84142, "watermark": "2026-12-10T16:37:29.194Z"}
+16:42:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 79149 milliseconds
+16:42:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 14850 milliseconds
+ILERLEME {"sorgu": "A1_uyari", "yigin": 3, "satir": 4111, "girdi_hizi": 48.9, "isleme_hizi": 276.9, "yigin_ms": 14849, "watermark": "2026-12-10T16:38:01.355Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 3, "satir": 880, "girdi_hizi": 45.6, "isleme_hizi": 11.1, "yigin_ms": 79148, "watermark": "2026-12-10T16:37:56.323Z"}
+16:42:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12202 milliseconds
+16:42:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13000 milliseconds
+ILERLEME {"sorgu": "A1_uyari", "yigin": 4, "satir": 686, "girdi_hizi": 46.2, "isleme_hizi": 52.8, "yigin_ms": 12998, "watermark": "2026-12-10T16:39:25.951Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 4, "satir": 3878, "girdi_hizi": 49.0, "isleme_hizi": 317.9, "yigin_ms": 12200, "watermark": "2026-12-10T16:38:14.506Z"}
+16:42:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12548 milliseconds
+ILERLEME {"sorgu": "A2_bolge", "yigin": 5, "satir": 623, "girdi_hizi": 51.1, "isleme_hizi": 49.7, "yigin_ms": 12547, "watermark": "2026-12-10T16:39:34.999Z"}
+16:42:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12558 milliseconds
+16:42:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13441 milliseconds
+ILERLEME {"sorgu": "A1_uyari", "yigin": 5, "satir": 632, "girdi_hizi": 48.6, "isleme_hizi": 50.3, "yigin_ms": 12556, "watermark": "2026-12-10T16:39:40.021Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 6, "satir": 584, "girdi_hizi": 46.5, "isleme_hizi": 43.5, "yigin_ms": 13439, "watermark": "2026-12-10T16:39:47.054Z"}
+16:42:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12723 milliseconds
+ILERLEME {"sorgu": "A1_uyari", "yigin": 6, "satir": 634, "girdi_hizi": 50.5, "isleme_hizi": 49.8, "yigin_ms": 12721, "watermark": "2026-12-10T16:39:53.100Z"}
+16:42:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12232 milliseconds
+16:43:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12768 milliseconds
+ILERLEME {"sorgu": "A1_uyari", "yigin": 7, "satir": 582, "girdi_hizi": 45.7, "isleme_hizi": 45.6, "yigin_ms": 12767, "watermark": "2026-12-10T16:40:06.362Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 7, "satir": 633, "girdi_hizi": 47.1, "isleme_hizi": 51.8, "yigin_ms": 12228, "watermark": "2026-12-10T16:39:59.230Z"}
+16:43:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13340 milliseconds
+16:43:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10793 milliseconds
+ILERLEME {"sorgu": "A1_uyari", "yigin": 8, "satir": 97, "girdi_hizi": 7.6, "isleme_hizi": 9.0, "yigin_ms": 10791, "watermark": "2026-12-10T16:40:18.476Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 8, "satir": 387, "girdi_hizi": 31.6, "isleme_hizi": 29.0, "yigin_ms": 13338, "watermark": "2026-12-10T16:40:12.411Z"}
+ILERLEME {"sorgu": "A1_uyari", "yigin": 9, "satir": 0, "girdi_hizi": 0, "isleme_hizi": 0, "yigin_ms": 5168, "watermark": "2026-12-10T16:40:20.483Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 9, "satir": 0, "girdi_hizi": 0, "isleme_hizi": 0, "yigin_ms": 7395, "watermark": "2026-12-10T16:40:20.483Z"}
+ILERLEME {"sorgu": "A1_uyari", "yigin": 10, "satir": 0, "girdi_hizi": 0, "isleme_hizi": 0, "yigin_ms": 14, "watermark": "2026-12-10T16:40:20.483Z"}
+ILERLEME {"sorgu": "A2_bolge", "yigin": 10, "satir": 0, "girdi_hizi": 0, "isleme_hizi": 0, "yigin_ms": 15, "watermark": "2026-12-10T16:40:20.483Z"}

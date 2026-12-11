@@ -1,0 +1,101 @@
+== Physical Plan ==
+* Sort (17)
++- Exchange (16)
+   +- * HashAggregate (15)
+      +- Exchange (14)
+         +- * HashAggregate (13)
+            +- * Project (12)
+               +- * SortMergeJoin Inner (11)
+                  :- * Sort (6)
+                  :  +- Exchange (5)
+                  :     +- * Project (4)
+                  :        +- * Filter (3)
+                  :           +- * ColumnarToRow (2)
+                  :              +- Scan parquet  (1)
+                  +- * Sort (10)
+                     +- Exchange (9)
+                        +- * Filter (8)
+                           +- Scan csv  (7)
+
+
+(1) Scan parquet 
+Output [4]: [sensor_id#4634, olay_zamani#4635, titresim#4639, tarih#4640]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/iot]
+PushedFilters: [IsNotNull(titresim), GreaterThan(titresim,1.0), IsNotNull(sensor_id)]
+ReadSchema: struct<sensor_id:string,olay_zamani:timestamp,titresim:double>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [sensor_id#4634, olay_zamani#4635, titresim#4639, tarih#4640]
+
+(3) Filter [codegen id : 1]
+Input [4]: [sensor_id#4634, olay_zamani#4635, titresim#4639, tarih#4640]
+Condition : ((isnotnull(titresim#4639) AND (titresim#4639 > 1.0)) AND isnotnull(sensor_id#4634))
+
+(4) Project [codegen id : 1]
+Output [2]: [sensor_id#4634, olay_zamani#4635]
+Input [4]: [sensor_id#4634, olay_zamani#4635, titresim#4639, tarih#4640]
+
+(5) Exchange
+Input [2]: [sensor_id#4634, olay_zamani#4635]
+Arguments: hashpartitioning(sensor_id#4634, 8), ENSURE_REQUIREMENTS, [plan_id=2213]
+
+(6) Sort [codegen id : 2]
+Input [2]: [sensor_id#4634, olay_zamani#4635]
+Arguments: [sensor_id#4634 ASC NULLS FIRST], false, 0
+
+(7) Scan csv 
+Output [2]: [sensor_id#4665, model#4667]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/iot/sensorler.csv]
+PushedFilters: [IsNotNull(sensor_id)]
+ReadSchema: struct<sensor_id:string,model:string>
+
+(8) Filter [codegen id : 3]
+Input [2]: [sensor_id#4665, model#4667]
+Condition : isnotnull(sensor_id#4665)
+
+(9) Exchange
+Input [2]: [sensor_id#4665, model#4667]
+Arguments: hashpartitioning(sensor_id#4665, 8), ENSURE_REQUIREMENTS, [plan_id=2221]
+
+(10) Sort [codegen id : 4]
+Input [2]: [sensor_id#4665, model#4667]
+Arguments: [sensor_id#4665 ASC NULLS FIRST], false, 0
+
+(11) SortMergeJoin [codegen id : 5]
+Left keys [1]: [sensor_id#4634]
+Right keys [1]: [sensor_id#4665]
+Join type: Inner
+Join condition: None
+
+(12) Project [codegen id : 5]
+Output [2]: [model#4667, hour(from_utc_timestamp(olay_zamani#4635, Europe/Istanbul), Some(Etc/UTC)) AS tr_saat#4682]
+Input [4]: [sensor_id#4634, olay_zamani#4635, sensor_id#4665, model#4667]
+
+(13) HashAggregate [codegen id : 5]
+Input [2]: [model#4667, tr_saat#4682]
+Keys [2]: [model#4667, tr_saat#4682]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#4773L]
+Results [3]: [model#4667, tr_saat#4682, count#4774L]
+
+(14) Exchange
+Input [3]: [model#4667, tr_saat#4682, count#4774L]
+Arguments: hashpartitioning(model#4667, tr_saat#4682, 8), ENSURE_REQUIREMENTS, [plan_id=2230]
+
+(15) HashAggregate [codegen id : 6]
+Input [3]: [model#4667, tr_saat#4682, count#4774L]
+Keys [2]: [model#4667, tr_saat#4682]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#4691L]
+Results [3]: [model#4667, tr_saat#4682, count(1)#4691L AS anomali#4692L]
+
+(16) Exchange
+Input [3]: [model#4667, tr_saat#4682, anomali#4692L]
+Arguments: rangepartitioning(anomali#4692L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=2234]
+
+(17) Sort [codegen id : 7]
+Input [3]: [model#4667, tr_saat#4682, anomali#4692L]
+Arguments: [anomali#4692L DESC NULLS LAST], true, 0
+

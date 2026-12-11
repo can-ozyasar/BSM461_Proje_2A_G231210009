@@ -1,0 +1,314 @@
+---
+title: "BSM 461 Büyük Veriye Giriş — Dönem Projesi Raporu"
+subtitle: "Şablon 3 · IoT sensör telemetrisi ve anomali"
+lang: tr
+---
+
+# 1. Kapak
+
+| | |
+|---|---|
+| Ders | BSM 461 Büyük Veriye Giriş · 2026-2027 Güz |
+| Grup kodu | **G231210009** |
+| Şube | 2A |
+| Üyeler | ‹Ad Soyad – öğrenci no› · ‹Ad Soyad – öğrenci no› · ‹Ad Soyad – öğrenci no› |
+| Şablon | 3 — IoT sensör telemetrisi ve anomali (`--sablon iot`, Kafka konusu `sensorler`) |
+| Depo | ‹https://github.com/KULLANICI/BSM461_Proje_2A_G231210009› |
+| Teslim commit'i | ‹`git rev-parse teslim` çıktısı› |
+| Ölçüm donanımı | {{donanim}} — bütün süreler bu makinede, Docker içinde ölçüldü |
+
+**Senaryo kartı** (`kanit/senaryo.txt`):
+
+{{dosya:kanit/senaryo.txt}}
+
+# 2. Özet
+
+**Sorularımız.**
+
+- **A1 — akış, eşik:** Hangi sensör son 10 dakikada normalin dışına çıktı? (10 dk'lık kayan pencerede titreşimi 1,0 g'yi aşan ölçümlerin oranı ≥ %5 ve en az 3 ayrı ölçüm; sağlıklı sensörde bu oran ≈ %0,3.) Kartın sınırı: cevap en geç 120 s'de çıkmalı.
+- **A2 — akış, eğilim:** Bölgelerin dakikalık ortalama sıcaklığı ve olay sayısı nasıl seyrediyor? Kartın sınırı: hiçbir olay kaybolmamalı.
+- **T1 — toplu, eğilim:** Bölgelerin günün saatine göre sıcaklık deseni nasıl?
+- **T2 — toplu, sıralama:** Hangi sensörler en çok veri kaybediyor, anomaliler hangi model ve saatte yoğunlaşıyor?
+
+**Ne kurduk.** Kafka 4.0 (KRaft) → Spark 3.5 Structured Streaming → Delta Lake (S3) ve MongoDB; yanında S3 (SeaweedFS) üzerinde JSON → temizleme → Delta toplu hattı, MongoDB servis deposu ve ondan beslenen pano. Hattın tamamı `./calistir.sh hepsi` ile sıfırdan kurulup ölçülür.
+
+**En önemli üç bulgu.**
+
+1. {{metin:kanit/bulgu-2.txt}}
+2. {{metin:kanit/bulgu-1.txt}} Kart "hiçbir olay kaybolmamalı" dediği halde verideki sensörlerin bir kısmı düzenli olarak susuyor ya da mesaj kaybediyor: veri kaybı hattın değil kaynağın sorunu ve ancak toplu sayımla görülüyor.
+3. Watermark'ı kartın geç veri sınırına (2 dk) göre 2 dk 30 sn seçince geç verinin %30'a çıktığı denemede bile kapanan pencerelerde sayıma girmeyen olay **{{wm_gec30_sayima_girmeyen|n}}** oldu; 30 sn'lik watermark ile aynı koşulda **{{wm_kisa30_sayima_girmeyen|n}}** olay ({{wm_kisa30_sayima_girmeyen|aciklama}}) kayboldu.
+   Akış işi yarıda öldürülüp yeniden başlatıldığında kayıp **{{yeniden_baslatma_sayima_girmeyen|n}}**, çift yazılan pencere **{{yeniden_baslatma_cift_yazilan_pencere|n}}** oldu: checkpoint + Delta'nın atomik commit'i hattı tam bir kez yapıyor.
+
+# 3. Mimari (Z0)
+
+![Şekil 0 · Doldurulmuş omurga şeması](../kanit/mimari.png)
+
+Toplu işin aşamaları ve shuffle okları (H05/H06): `Scan Delta` → `Filter (titresim > 1,0)` → `BroadcastHashJoin (sensorler.csv)` → `HashAggregate partial` ⟶ **Exchange 1** hashpartitioning(model, tr_saat) ⟶ `HashAggregate` ⟶ **Exchange 2** rangepartitioning(anomali) ⟶ `Sort`. Broadcast sayesinde join için shuffle yoktur; ağdan yalnızca ön-sayımlar geçer.
+
+**Tablo 1 · Garanti tablosu** (kit → üretim)
+
+| Ok | ① Kaç kopya? | ② Sıra garantisi? | ③ Ağ bölünürse ne olur? |
+|---|---|---|---|
+| Sensör → Toplama (üretici) | 1; sensörde tampon yok (kit) → üretimde uçta disk tamponu + yeniden deneme | Yalnızca tek sensörün kendi saatine göre; saatler kayabilir (H03) | Olay ya kaybolur ya yeniden denenip tekrar gelir → alıcı idempotent olmalı (dedup) |
+| Toplama → Kafka | Kit: **RF=1, tek broker**. Üretim: 3 broker, RF=3, `min.insync.replicas=2`, `acks=all` | Yalnızca **bölüm içinde**; anahtar `sensor_id` olduğu için bir sensörün olayları sıralı | Üretim: ISR < 2 ise yazma reddedilir (C tarafı); üretici `delivery.timeout.ms` boyunca yeniden dener. Kit: broker gidince yazılamaz (Bölüm 11 deneyi) |
+| Kafka → Spark akış | Ofsetler checkpoint'te (S3; kitte 1 kopya) | Bölüm içinde; ama pencereler **olay zamanına** göre — gelişi sırası sonucu değiştirmez | İş durur; bağlantı gelince checkpoint'teki ofsetten devam eder (en az bir kez okuma) |
+| Spark akış → Delta (S3) | Kit: SeaweedFS tek düğüm. Üretim: S3 (11 dokuz dayanıklılık, AZ'ler arası) | Yok (tablo) | Yazma başarısız → aynı mikro-yığın yeniden denenir; Delta yığın kimliğini tanıdığı için iki kez yazılmaz (**tam bir kez**) |
+| Spark akış (A1) → MongoDB | Kit: tek `mongod`. Üretim: 3 üyeli replica set, `w: "majority"` | Yok; belge düzeyinde atomik | Azınlıkta kalan birincil iner, yazma durur (C); `_id` = sensör\|pencere ile upsert olduğu için yeniden deneme güvenli |
+| Ham S3 → Spark toplu | Kit 1 kopya; üretim 3 kopya ya da erasure coding | Yok (tarama) | İş hata verir; dönüşümler belirlenimci (rastgele/saat yok) → aynen yeniden çalıştırılır |
+| Spark toplu → Delta `tablolar/iot` | Kit 1; üretim S3 | Yok | Commit (`_delta_log/N.json`) atomik tek PUT: yarım yazma görünmez (Bölüm 5.3 deneyi) |
+| Delta → MongoDB (servis) | Kit 1; üretim replica set | Yok | Yükleme `_id` ile upsert → iki kez çalışsa da aynı sonuç |
+| MongoDB → Pano | Okuma | — | Pano son başarılı okumayı gösterir (A: eski veri); ikincilden okuma eski veri döndürebilir |
+
+**Kitin tek bilgisayar sadeleştirmeleri:** tek Kafka düğümü ve RF=1 (üretimde 3), tek S3 düğümü (üretimde çok AZ'li nesne deposu), Spark `local[*]` (sürücü ve yürütücüler aynı süreçte; üretimde küme), MongoDB tek düğüm (üretimde replica set), güvenlik kapalı (üretimde TLS + kimlik doğrulama + ağ yalıtımı), checkpoint ile çıktı aynı S3'te (üretimde de S3 ama çok kopyalı).
+
+# 4. Ölçek ve eşik kararı (Z1)
+
+{{metin:kanit/olcek.md}}
+
+- Olay başına bayt, {{ham_satir|n}} satırlık verimizden ölçüldü: **{{olay_basi_json|1}} B**. Parquet (zstd) ile ham JSON'a göre **{{json_parquet_oran_zstd|1}} kat** küçülüyor (Bölüm 5) → 30 günlük ham JSON {{saklanan_ham_json|tb}} TB yerine Parquet olarak ≈ **{{=saklanan_ham_json/json_parquet_oran_zstd/1000|1}} TB** (3 kopyayla {{=3*saklanan_ham_json/json_parquet_oran_zstd/1000|1}} TB).
+- **Ortalamaya değil tepeye göre** planlıyoruz: kart "hiçbir olay kaybolmamalı" diyor; tepe saatte ({{tepe_hiz|n}} olay/s, {{tepe_giris_bant|1}} MB/s) yetişemeyen bir hat ya gecikir ya da (Kafka saklama süresi dolarsa) veri kaybeder.
+- **Eşik tablosu (H01):** 30 günde {{saklanan_ham_json|tb}} TB ham veri "birkaç TB'den büyük ve sürekli büyüyor" satırına düşüyor → **dağıtık** depolama ve işleme gerekli. Tek makinede ilk tıkanan: disk (günde {{gunluk_ham_json|n}} GB yazmak) ve tek Kafka broker'ının ağ/disk kapasitesi; bant genişliği ({{tepe_giris_bant|1}} MB/s) tek başına sorun değil.
+- **10 kat** ({{saklanan_ham_json_10x|tb}} TB): Kafka bölüm sayısı ve broker sayısı artar (bölüm sayısı baştan büyük seçilmeli, Bölüm 8), ham veri yalnızca Parquet olarak tutulur, sıcak/soğuk katman ayrımı. **100 kat** ({{saklanan_ham_json_100x|tb}} TB): ham JSON hiç saklanmaz (Kafka'dan doğrudan Parquet/Delta), saklama süresi kısaltılır ya da eski veri özetlenip (downsampling) ayrıntı atılır; akışta sensörden önce uçta (edge) ön-toplama düşünülür.
+
+# 5. Depolama: biçim, nesne deposu, tablo biçimi (Z2, Z4, Z7)
+
+## 5.1 Dosya biçimi (Z2)
+
+**Tablo 2 · JSON ve Parquet** (3 milyon olay, 14 gün; sorgu = titreşim > 1,0 olan olayları bölgeye göre say + ortalama sıcaklık; ısınma turu ayrı, 3 tekrarın ortancası)
+
+| Biçim | Boyut (MB) | Oran | Yazma (s) | Sorgu (s) |
+|---|---|---|---|---|
+| JSON (ham) | {{json_boyut|mb}} | 1 | — | {{sorgu_json|2}} |
+| Parquet + snappy | {{parquet_snappy_boyut|mb}} | {{json_parquet_oran_snappy|1}}× | {{parquet_snappy_yazma|1}} | {{sorgu_parquet_snappy|2}} |
+| Parquet + zstd | {{parquet_zstd_boyut|mb}} | {{json_parquet_oran_zstd|1}}× | {{parquet_zstd_yazma|1}} | {{sorgu_parquet_zstd|2}} |
+| Parquet + gzip | {{parquet_gzip_boyut|mb}} | {{json_parquet_oran_gzip|1}}× | {{parquet_gzip_yazma|1}} | {{sorgu_parquet_gzip|2}} |
+
+Yazma süresine JSON'u okuma ve dönüştürme dahildir. **Karar: Parquet + zstd.** gzip ile aynı boyutta, yazması daha hızlı ve sorgusu en az onun kadar hızlı; snappy'den belirgin küçük. Ham JSON'u Spark'a şemasını tahmin ettirerek okumak {{json_okuma_sema_cikarimli|1}} s, şemayı elle verince {{json_okuma_elle_sema|1}} s sürdü (çıkarım veriyi bir kez fazladan okuyor) — bütün işlerimiz elle şema kullanıyor.
+
+**Projection ve predicate pushdown** (`kanit/explain-1.txt`): `ReadSchema: struct<sensor_id,olay_zamani,titresim>` — 7 sütundan yalnızca 3'ü okunuyor; `PushedFilters: [IsNotNull(titresim), GreaterThan(titresim,1.0), IsNotNull(sensor_id)]` — filtre Parquet okuyucusuna inmiş. Aynı Parquet'i bütün sütunlarıyla taramak {{parquet_tum_sutun_tarama|2}} s, 3 sütunla {{parquet_3_sutun_tarama|2}} s sürdü. Not: `titresim` sıralı yazılmadığı için row group min/max aralıkları geniş; filtre aşağı itilse de blok atlama sınırlı kalır (H02).
+
+## 5.2 Nesne deposu ve dosya düzeni (Z4)
+
+**Tablo 3 · S3 düzeni** (zstd; tek gün sorgusu, 3 tekrarın ortancası)
+
+| Düzen | Dosya | Ort. dosya (MB) | Tek gün sorgusu (s) |
+|---|---|---|---|
+| Bölümsüz (`to_date(olay_zamani) = …`) | {{duzen_bolumsuz_dosya_sayisi|n}} | {{duzen_bolumsuz_ort_dosya|1}} | {{duzen_bolumsuz_tek_gun_sorgu|2}} |
+| `partitionBy("tarih")` | {{duzen_tarih_dosya_sayisi|n}} | {{duzen_tarih_ort_dosya|1}} | {{duzen_tarih_tek_gun_sorgu|2}} |
+| `repartition("tarih").partitionBy("tarih")` | {{duzen_tarih_tek_dosya_dosya_sayisi|n}} | {{duzen_tarih_tek_dosya_ort_dosya|1}} | {{duzen_tarih_tek_dosya_tek_gun_sorgu|2}} |
+
+**Karar:** `s3://tablolar/iot/tarih=YYYY-MM-DD/` — en sık süzgeç tarih (günlük raporlar, son N gün); düşük kardinalite (gün başına 1 klasör). `sensor_id` ile bölümleseydik 200 × 14 = 2.800 küçük dosya oluşurdu. Bölüm budamanın çalıştığı `kanit/explain-0-bolum-budama.txt`'de `PartitionFilters: [isnotnull(tarih), (tarih = …)]` satırında görülüyor. Son Delta tablomuz {{delta_dosya_sayisi|n}} dosya, ortalama {{delta_ort_dosya|1}} MB: üretim hedefi (128 MB – 1 GB) altında, çünkü kit verisi gerçek hacmin çok küçük bir örneği; gerçek ölçekte günde {{gunluk_ham_json|n}} GB JSON gelir ve tarih bölümü içinde çok sayıda ~256 MB dosya yazılır (Delta `OPTIMIZE` ile sıkıştırma).
+
+**HDFS yerine nesne deposunun bedeli:** S3'te klasör yok, `LIST` 1.000'lik sayfalarla sıralı ilerler — milyonlarca küçük dosya listelemeyi yavaşlatır; ayrıca **atomik rename yok**: Spark'ın "geçici klasöre yaz → yeniden adlandır" sözleşmesi S3'te kopyala+sil'e dönüşür ve yarıda kesilirse okuyucu eksik veriyi hata almadan okur. Çözümümüz Delta Lake (aşağıda).
+
+## 5.3 Tablo biçimi (Z7)
+
+- Toplu çıktı Delta tablosu: `s3://tablolar/iot`. **İkinci yazma = düzeltme:** fiziksel olarak imkânsız sıcaklıklar (> 70 °C) silinmedi, `supheli = true` olarak işaretlendi (`UPDATE`, sürüm {{delta_surum_sonra}}); bunun için önce `mergeSchema` ile yeni sütun eklendi.
+- **Zaman yolculuğu:** yeni sürümde {{supheli_yeni_surum|n}} şüpheli kayıt; `versionAsOf {{delta_surum_once}}` ile okunan eski sürümde {{supheli_eski_surum_versionAsOf|n}}. Geçmiş: `kanit/delta-history.txt`.
+- **Yarıda kesme deneyi** (`deneyler/kesme_deneyi.sh`, 12 milyon satırlık üzerine yazma 25. saniyede `kill -9`):
+
+{{dosya:kanit/kesme-deneyi.txt}}
+
+Delta tablosu kesmeden sonra eski sürümü eksiksiz okudu: diskte sahipsiz yeni Parquet dosyaları kaldı, ama `_delta_log`'da commit olmadığı için tablo onları görmüyor. Çıplak Parquet klasörü ise `overwrite` başında eski dosyaları sildiği için okunamaz hâle geldi (`UNABLE_TO_INFER_SCHEMA`). **Tablo biçimi olmasaydı** gece çalışan toplu işin yarıda kalması sabah raporunu ya hata ile ya da (daha kötüsü) sessizce eksik veriyle üretirdi; ayrıca yanlış tipli bir `append` tabloyu günler sonra okunamaz yapardı (Delta şema denetimi bunu yazma anında reddeder).
+
+# 6. Bölümleme, çoğaltma, tutarlılık (Z3)
+
+**Tablo 4 · Aday anahtarlar** (8 bölüme `hash mod 8`; H03 eşiği: en dolu ÷ ortalama > 1,5 ise sıcak nokta)
+
+| Anahtar | Farklı değer | En büyük anahtarın payı | En dolu ÷ ortalama |
+|---|---|---|---|
+| sensor_id | {{sensor_id_farkli_deger|n}} | %{{sensor_id_en_buyuk_pay|2}} | {{sensor_id_en_dolu_bolum_ort_orani|2}} |
+| bolge | {{bolge_farkli_deger|n}} | %{{bolge_en_buyuk_pay|2}} | {{bolge_en_dolu_bolum_ort_orani|2}} |
+| tarih | {{tarih_farkli_deger|n}} | %{{tarih_en_buyuk_pay|2}} | {{tarih_en_dolu_bolum_ort_orani|2}} |
+| saat | {{saat_farkli_deger|n}} | %{{saat_en_buyuk_pay|2}} | {{saat_en_dolu_bolum_ort_orani|2}} |
+
+- **IoT'de sıcak nokta tek bir anahtarın büyüklüğünden değil, az kardinaliteden doğuyor:** `bolge` yalnızca 7 değer alıyor; 8 bölümden en az biri boş kalıyor ve hash çakışmaları en dolu bölümü ortalamanın {{bolge_en_dolu_bolum_ort_orani|2}} katına çıkarıyor. `sensor_id` (200 değer, en büyük pay %{{sensor_id_en_buyuk_pay|2}}) dengeli → **Kafka anahtarı ve akış gruplaması sensor_id**, S3 bölümlemesi `tarih` (sorguya göre; Bölüm 5.2).
+- **Tuzlama** (bölgeye göre toplama için): anahtar `bolge#(hash(sensor_id) mod 8)` yapınca oran {{bolge_tuzlama_once|2}} → {{bolge_tuzlama_sonra|2}}. Süre ise {{bolge_ortanca_sure_tuzsuz|2}} s → {{bolge_ortanca_sure_tuzlu|2}} s (3 tekrarın ortancası): 3 milyon satırda ikinci birleştirme aşamasının sabit maliyeti kazancı yutuyor. Gerçek ölçekte (günde 5,2 milyar olay) en yavaş görev saatler sürerken tuzlama paralelliği 7'den 8'e değil 56'ya çıkarır; bu yüzden kararı "küçük veride gerekmez, ölçekte gerekir" diye veriyoruz.
+- **İdempotentlik:** toplu veride birebir tekrar eden **{{tekrar_olay|n}}** olay var; ayıklanmasa sayımlar %{{tekrarsiz_sayim_sapmasi|2}} şişerdi. Tekrar anahtarı olarak `(sensor_id, olay_zamani)` yetmiyor: **{{ayni_anahtar_farkli_olcum|n}}** olay aynı sensörden aynı milisaniyede gelen *farklı* ölçüm — bunları silmek gerçek veri kaybı olurdu. Bu yüzden toplu ve akış hattında bütün alanlarla `dropDuplicates` kullanıyoruz.
+- **Çoğaltma:** Kafka kitte 1 → üretimde 3 (`min.insync.replicas=2`: bir broker kaybında yazma sürer, iki kayıpta durur); S3 kitte 1 → üretimde AZ'ler arası; MongoDB kitte 1 → üretimde 3 üyeli replica set (tek sayı: 3 üye 1 arızaya dayanır, 4 üye de yalnızca 1'e).
+- **Tutarlılık:** ağ bölünmesinde **C tarafındayız** (Kafka `acks=all` + `min.insync.replicas=2`, MongoDB `w: majority`): kart "hiçbir olay kaybolmamalı" dediği için kabul edilmiş ama kaybolabilecek bir yazma yerine yazmayı reddedip üreticide yeniden denemeyi seçiyoruz. Bölünme yokken gecikme yerine tutarlılık (majority yazma) → **PACELC: PC/EC**. Pano okumaları ise ikincilden yapılabilir (PA/EL; birkaç saniye eski veri pano için kabul edilebilir).
+
+# 7. Toplu hat (Z5)
+
+**İş:** `is/toplu_is.py` — ham JSON (elle şema) → temizleme (karantina, düzeltme, tekrar ayıklama) → Delta `tablolar/iot` (tarih bölümlü) → `sensorler.csv` ile join → T1 ve T2 → Delta sonuç tabloları + `kanit/sonuc_*.csv`. Temizleme + yazma {{temizle_yaz_sure|1}} s.
+
+**Map / shuffle / reduce:** okuma, filtre, sütun seçimi ve broadcast join "map" tarafında, her bölüm kendi içinde yapılır; `groupBy(model, tr_saat)` aynı anahtarın satırlarını bir araya getirmek zorunda olduğu için shuffle kaçınılmaz.
+
+**explain() yorumu** (`kanit/explain-1.txt`, T2 anomali sorgusu; plan aşağıdan yukarı okunur):
+
+- `Scan parquet (1)` — Delta'nın dosya listesi (`PreparedDeltaFileIndex`); `PushedFilters` titreşim filtresini okuyucuya itmiş, `ReadSchema` 3 sütun.
+- `BroadcastExchange (6)` + `BroadcastHashJoin (7)` — 200 satırlık `sensorler.csv` her yürütücüye kopyalanıyor; büyük taraf **hiç shuffle edilmiyor**.
+- `HashAggregate (9)` — her bölüm kendi payını ön-sayıyor (`partial_count`, MapReduce'taki combiner).
+- `Exchange (10)` — `hashpartitioning(model, tr_saat)`: `groupBy` yüzünden; aynı (model, saat) satırlarının aynı yerde toplanması gerekiyor. Ön-sayım sayesinde ağdan satırlar değil ara sayılar geçiyor.
+- `Exchange (12)` — `rangepartitioning(anomali DESC)`: `orderBy` yüzünden.
+
+**Tablo 5 · Performans kararı: broadcast ↔ sort-merge join** (AQE kapalı; her tur sorgu sıfırdan kuruluyor; ısınma ayrı)
+
+| Sorgu | Sort-merge (`autoBroadcastJoinThreshold=-1`) | Broadcast (10 MB) |
+|---|---|---|
+| T2 anomali (filtreli; 5 tekrar ortanca) | {{join_sortmerge_sure|2}} s | {{join_broadcast_sure|2}} s |
+| Filtresiz join + model ortalaması (3 tekrar) | {{tam_join_sortmerge_sure|2}} s | {{tam_join_broadcast_sure|2}} s |
+
+Sort-merge planında iki ek `Exchange` var (`kanit/explain-join-sortmerge.txt`): büyük tablo da `sensor_id`'ye göre shuffle ediliyor. **Karar: broadcast** — boyut tablosu 200 satır, her makinenin belleğine sığıyor; kazanç büyük taraf büyüdükçe artar (filtresiz join'de fark daha büyük). Sınır: boyut tablosu yürütücü belleğine sığmayacak kadar büyürse (Bölüm 11) sort-merge'e dönülür.
+
+**Spark UI:** `kanit/spark-ui-asamalar.png` ve `kanit/spark-ui-gorevler.png` — ‹`docker compose exec spark spark-submit is/toplu_is.py --bekle 300` çalışırken http://localhost:4040 → Stages ve bir aşamanın Task süre dağılımı; ekran görüntülerini ekleyin›.
+
+# 8. Akış hattı (Z8)
+
+**Konu tasarımı.** Konu `sensorler`, anahtar `sensor_id`. Bölüm sayısını darboğaz olan halkanın ölçülen kapasitesine göre hesapladık (`kanit/kirilma-deneyi-tepe.txt`, Bölüm 11.3):
+
+| Halka | Ölçülen kapasite (kit) | Kaynak |
+|---|---|---|
+| Kafka, tek bölüm, üretici (`acks=all`) | {{kafka_1_bolum_uretici|n}} kayıt/s | `kafka-producer-perf-test`, 143 B |
+| Kafka, tek bölüm, tüketici | {{kafka_1_bolum_tuketici|n}} kayıt/s | `kafka-consumer-perf-test` |
+| Spark akış işi ({{cekirdek}} çekirdek, iki sorgu birlikte) | en fazla {{tepe_6000_spark_isleme_hizi_en_yuksek|n}} olay/s | `processedRowsPerSecond`, 6.000 olay/s yükte |
+
+Kafka'nın tek bölümü tepe yükün ({{tepe_hiz|n}} olay/s) {{=kafka_1_bolum_tuketici/tepe_hiz|1}} katını taşıyor; darboğaz **tüketici tarafındaki işleme**: çekirdek başına ≈ {{=tepe_6000_spark_isleme_hizi_en_yuksek/cekirdek|n}} olay/s → tepe için ≈ {{=tepe_hiz/(tepe_6000_spark_isleme_hizi_en_yuksek/cekirdek)|0}} paralel görev gerekir. Bir bölümü bir görev okuduğu için **üretimde 48 bölüm** (hesaplanan ≈ {{=tepe_hiz/(tepe_6000_spark_isleme_hizi_en_yuksek/cekirdek)|0}} + pay; 48'in bölenleri 2, 3, 4, 6, 8, 12, 16, 24 yürütücü sayısını esnek bırakır). Bölüm sayısı sonradan azaltılamaz, artırınca `murmur2(anahtar) mod N` değiştiği için anahtarların çoğu başka bölüme gider ve geçişte sıra bozulur — bu yüzden baştan pay bırakıyoruz. Kitte {{cekirdek}} çekirdek olduğu için deneylerde **12 bölüm** kullandık (`deneyler/ortak.sh`, `BOLUM=12`). **Sıra garantisi** yalnızca bölüm içinde → yalnızca *bir sensörün* olayları için geçerli; sensörler arası sıra yok. Pencereler olay zamanına göre hesaplandığı için bu sorularımızı etkilemiyor.
+
+**Üretici ayarları.** `acks=all` + idempotent: Kafka kopyaların hepsi yazdı demeden üretici başarılı saymaz; ağ yüzünden yeniden denemede tekrar yazmaz. Bedeli: her yazmada en yavaş ISR kopyasını beklemek (gecikme). Kart "hiçbir olay kaybolmamalı" dediği için doğru seçim bu. Sınırı: idempotentlik yalnızca aynı üretici oturumu içindir — üreticinin *bilerek* iki kez gönderdiği olayları engellemez; onları akış işi ayıklar. (Kitte RF=1 olduğu için `acks=1` ile `acks=all` aynı davranır.)
+
+**Pencere ve watermark.**
+
+- A2: sabit 1 dk pencere, **watermark 2 dk 30 sn** = kartın en fazla 2 dk geç verisi + 30 sn pay. Watermark bundan kısa olursa geç olaylar sayılmaz (kart kayıp istemiyor); uzun olursa kesin sonuç gecikir ve durum (state) büyür.
+- Çekişme: A2'nin **kesin** sonucu pencere bitiminden ~2,5 dk sonra yazılır — kartın 120 s uyarı sınırını aşar. Uyarıyı bu yüzden A1 taşıyor: **update** kipinde her 10 sn'lik tetikte ara sonuç üretilir, bir sensör eşiği geçtiği anda (~10–20 sn) uyarı çıkar, geç gelen olaylar sonucu sonradan düzeltir. Ödün verdiğimiz: A2'nin tazeliği (kesin sonuç ~2,5 dk gecikmeli); ödün vermediğimiz: kayıp ve uyarı süresi.
+- **Uyarı gecikmesi ölçümü** (`deneyler/uyari_deneyi.sh`): arızalı bir sensörün 40 ölçümü (yarısı 2,5 g) Kafka'ya basıldı; {{uyari_pencere_sayisi|n}} kayan pencere için uyarı üretildi, en geç uyarı olay Kafka'ya ulaştıktan **{{uyari_gecikmesi_en_fazla|1}} s** sonra MongoDB'deydi (kart sınırı 120 s). Kanıt: `kanit/uyari-deneyi.txt`.
+- Tekrarlar: A2'de watermark'lı `dropDuplicates` (bütün alanlar), A1'de `collect_set` ile *farklı* anomali ölçümü sayılıyor — tekrar eden olay anomali sayısını şişirmiyor.
+
+**Tablo 6 · Watermark deneyi** (`deneyler/watermark_deneyi.sh`; her koşulda 50 olay/s × 360 s; yalnızca kapanmış pencereler karşılaştırılır)
+
+| Koşul | Üretici "gönderilen" | Kafka'daki kayıt | Kafka'da tekrar | Geç gelen | Kapalı pencerelerde beklenen | Sayılan | Sayıma girmeyen |
+|---|---|---|---|---|---|---|---|
+| Kart (%15 geç, ≤ 2 dk) · WM 2 dk 30 sn | {{wm_kart_gonderilen_uretici|n}} | {{wm_kart_kafka_kayit|n}} | {{wm_kart_kafka_tekrar|n}} | {{wm_kart_gec_gelen|n}} | {{wm_kart_kapali_pencere_beklenen|n}} | {{wm_kart_kapali_pencere_sayilan|n}} | {{wm_kart_sayima_girmeyen|n}} ({{wm_kart_sayima_girmeyen|aciklama}}) |
+| `--gec-orani 0.3` · WM 2 dk 30 sn | {{wm_gec30_gonderilen_uretici|n}} | {{wm_gec30_kafka_kayit|n}} | {{wm_gec30_kafka_tekrar|n}} | {{wm_gec30_gec_gelen|n}} | {{wm_gec30_kapali_pencere_beklenen|n}} | {{wm_gec30_kapali_pencere_sayilan|n}} | {{wm_gec30_sayima_girmeyen|n}} ({{wm_gec30_sayima_girmeyen|aciklama}}) |
+| `--gec-orani 0.3` · WM 30 sn | {{wm_kisa30_gonderilen_uretici|n}} | {{wm_kisa30_kafka_kayit|n}} | {{wm_kisa30_kafka_tekrar|n}} | {{wm_kisa30_gec_gelen|n}} | {{wm_kisa30_kapali_pencere_beklenen|n}} | {{wm_kisa30_kapali_pencere_sayilan|n}} | {{wm_kisa30_sayima_girmeyen|n}} ({{wm_kisa30_sayima_girmeyen|aciklama}}) |
+
+Kafka'daki kayıt sayısı üreticinin "gönderilen"inden fazla: üretici bilerek tekrarladığı olayları "gönderilen"e katmıyor. Çıktımız tekrarları ayıkladığı için *tekil* olay sayısıyla karşılaştırıyoruz. Geç oranı iki katına çıkınca bile, geç verinin üst sınırı (2 dk) değişmediği sürece seçtiğimiz watermark kaybı sıfırda tutuyor; kısa watermark ise geç olayları atıyor. Asıl risk oran değil **gecikmenin üst sınırı**: sensörler 2 dk'dan uzun koparsa (Bölüm 11) bu watermark da kaybeder.
+
+**Yeniden başlatma deneyi ve teslim garantisi** (`deneyler/yeniden_baslatma.sh`: iş 90. saniyede `kill -9`, 45 sn kapalı, aynı checkpoint ile yeniden başlatıldı; üretici bu sürede yazmaya devam etti):
+
+| Ölçüm | Değer |
+|---|---|
+| Kapalı pencerelerde beklenen tekil olay | {{yeniden_baslatma_kapali_pencere_beklenen|n}} |
+| Sayılan | {{yeniden_baslatma_kapali_pencere_sayilan|n}} |
+| Sayıma girmeyen (kayıp) | {{yeniden_baslatma_sayima_girmeyen|n}} |
+| Aynı (pencere, bölge) iki kez yazılan | {{yeniden_baslatma_cift_yazilan_pencere|n}} |
+
+**Teslim garantimiz: tam bir kez.** Mekanizma: (1) checkpoint — Kafka ofsetleri ve pencere durumu S3'te; iş kaldığı mikro-yığından devam ediyor (en az bir kez okuma); (2) atomik/idempotent yazma — A2'de Delta sink her yığını tek commit yazıyor ve yeniden işlenen yığını tanıyıp ikinci kez yazmıyor; A1'de `foreachBatch` içinde Delta'ya `txnAppId`/`txnVersion`, MongoDB'ye `_id` ile upsert; (3) üreticinin tekrarları dedup ile ayıklanıyor. Deneydeki sıfır kayıp ve sıfır çift yazım bunu kanıtlıyor.
+
+# 9. Servis deposu ve pano (Z6, Z9)
+
+**Tablo 7 · Erişim desenleri** (sınır: kart "servis sorgusu p99 ≤ 200 ms"; 1.000 sorgu, ısınma ayrı)
+
+| # | Kim / ne | Sorgu | Sıklık | Ölçülen p50 | Ölçülen p99 |
+|---|---|---|---|---|---|
+| E1 | Bakım ekibi: sensör sağlık kartı | `sensor.find_one({_id})` — model, bölge + son 30 gün özeti | Saniyede onlarca | {{E1_sensor_karti_p50|2}} ms | {{E1_sensor_karti_p99|2}} ms |
+| E2 | Bölge sorumlusu: "bugün en çok anomali veren 10 sensör" | `sensor_gunluk.find({bolge, tarih}).sort(anomali:-1).limit(10)` | Dakikada birkaç | {{E2_bolge_gun_top10_p50|2}} ms | {{E2_bolge_gun_top10_p99|2}} ms |
+| E3 | Pano: son uyarılar | `uyari.find().sort(bit:-1).limit(20)` | 30 sn'de bir | {{E3_son_uyarilar_p50|2}} ms | {{E3_son_uyarilar_p99|2}} ms |
+
+**Seçim: MongoDB.** Sorularımız anahtarla nokta okuma (E1) ve tek alanla süzülüp sıralanan küçük listeler (E2, E3); hepsi milisaniye mertebesinde cevap istiyor ve sonuçlar *önceden hesaplanmış özetler*. Analitik sorgular (T1, T2) MongoDB'de değil Spark/Delta'da çalışıyor (OLAP ↔ OLTP ayrımı). Redis E1'i karşılardı ama E2'deki ikincil indeksli sorguyu karşılamaz; Cassandra yazma ağırlıklı zaman serisi için güçlü ama bizim yazma hızımız (özet düzeyinde) düşük ve sorgular birden çok alanla süzülüyor.
+
+**Veri modeli.** `sensor` belgesinde son 30 günün özeti **gömülü** (hep birlikte okunuyor, dizi 30 elemanla sınırlı → ortalama belge {{mongo_sensor_ort_belge|n}} B, 16 MiB sınırından çok uzak); sensörün *bütün ölçümleri* asla gömülmez (sınırsız büyür). `sensor_gunluk` ayrı koleksiyon, `sensor_id` ile **referans**; bileşik indeks `{bolge: 1, tarih: 1, anomali: -1}` (önce eşitlik, sonra sıralama alanı). İndeksin etkisi: plan `{{E2_plan_indeksli}}` (p99 {{E2_bolge_gun_top10_p99|2}} ms) ↔ indekssiz `{{E2_plan_indekssiz}}` (p99 {{E2_indekssiz_p99|2}} ms). Veri küçük olduğu için ikisi de sınırın altında; ama COLLSCAN belge sayısıyla doğrusal büyür (günde 200 yeni belge, 3 yılda 219.000).
+
+**Shard anahtarı.** `sensor_gunluk` için `{sensor_id: "hashed"}` ya da E2'yi tek parçaya yönlendirmek için `{bolge: 1, tarih: 1}`; **`tarih` ya da `_id: ObjectId` tek başına seçilmez**: monoton artan anahtar bugünün bütün yazmalarını son parçaya (maxKey) yığar, parça eklemek yazma hızını artırmaz. `bolge` tek başına da olmaz (7 değer → en fazla 7 parça, eşit değil).
+
+**Pano (Z9, şablon 3).** `analiz/pano.py` MongoDB'den (servis deposu) okuyup 30 sn'de bir `kanit/pano.png`'yi yeniden çiziyor: son günün bölge başına anomali sayısı, en çok veri kaybeden sensörler, akış işinin son uyarıları. Kibana seçmedik: Kibana yalnızca Elasticsearch'teki veriyi gösterir; sonuçları bir de ES'e yazmak ek bir bileşen ve ek bir garanti satırı demekti.
+
+![Şekil 3 · Pano](../kanit/pano.png)
+
+# 10. Veri kalitesi ve bulgular (Z10)
+
+**KVKK notu.** Verimizde kişiyi doğrudan tanımlayan alan yok: `sensor_id` bir cihaz kimliği, `bolge` 7 coğrafi bölge. Ama gerçek bir sistemde sensörün kurulduğu adres bir işletmeyi ya da evi gösterebilir ve sensör–adres eşlemesi kişisel veriye dönüşebilir. Ne yaptık: adres/konum hiç tutulmuyor, yalnızca bölge düzeyinde konum var; boyut tablosu yalnızca model ve kurulum yılı içeriyor. Üretimde sensör–müşteri eşlemesi ayrı, erişimi kısıtlı bir tabloda tutulur ve analitik tablolara girmez.
+
+**Tablo 8 · Kirli veri ve kararlar** (3 milyon satır)
+
+| Kusur | Kayıt | Karar | Neden |
+|---|---|---|---|
+| Eksik alan (anahtar hiç yok) | {{eksik_alanli_kayit|n}} | Alanına göre (aşağıda) | |
+| Boş değer (`null`) | {{bos_degerli_kayit|n}} | Alanına göre (aşağıda) | |
+| `sensor_id` yok ya da boş | {{karantina_sensor_id_yok|n}} | **Karantina** (`tablolar/iot_karantina`) | Olayı bir sensöre bağlayamıyoruz; silmek yerine ayırmak sayımı denetlenebilir kılar |
+| `bolge` yok ya da boş | {{bolge_duzeltilen|n}} | **Düzelt**: boyut tablosundan | Sensörün bölgesi sabit ve biliniyor |
+| Tek ölçüm (sıcaklık/nem/titreşim) boş | (geri kalanı) | **Tut** | Satır, veri kaybı oranına girmeli; ortalamalar null'ı zaten atlar |
+| Birebir tekrar eden olay | {{tekrar_eden_satir|n}} | **Ayıkla** (`dropDuplicates`, bütün alanlar) | İdempotentlik; aynı anahtarlı ama farklı ölçümleri korur (Bölüm 6) |
+| Sonuç | temiz {{temiz_kayit|n}} · karantina {{karantina_kayit|n}} · ayıklanan tekrar {{tekrar_ayiklanan|n}} | | |
+
+**Grafikler.**
+
+![Şekil 1](../kanit/grafik-1-bolge-saat.png)
+
+![Şekil 2](../kanit/grafik-2-anomali-kayip.png)
+
+# 11. Bu sistem nerede kırılır? (Z11)
+
+**Tablo 9 · Kırılma noktaları**
+
+| # | Kırılma noktası | Tetikleyen ne? | Belirtisi — neye bakınca görürsünüz? | Ne yaparsınız? |
+|---|---|---|---|---|
+| 1 | **Tek Kafka düğümü** (RF=1) | Broker ölür / yeniden başlar | Üretici `Local: Message timed out` / bağlantı hataları; akış işinde Kafka bağlantı uyarıları, yeni mikro-yığın gelmez | 3 broker, RF=3, `min.insync.replicas=2`, `acks=all`; üretici tarafında yerel tampon (*denendi: 11.1*) |
+| 2 | **Nesne deposu** (tek S3 düğümü) | S3 kapanır / disk dolar | İş hata vermeden **asılı kalır**; yalnızca sürenin uzamasından anlaşılır; akış checkpoint'i yazamaz | Çok AZ'li S3; iş süre sınırı ve alarmı; Delta sayesinde yarım yazma görünmez (*denendi: 11.2*) |
+| 3 | **Uzun bağlantı kopukluğu** (watermark'ı aşan geç veri) | Sensörler > 2 dk 30 sn geç gönderir | `akis_olc.py`'de "sayıma girmeyen" > 0; pencere toplamları eksik | Watermark'ı gözlenen gecikme dağılımına göre büyüt ya da geç olayları ayrı "düzeltme" tablosuna yaz ve toplu işle yeniden hesapla (Lambda tarzı) (*Bölüm 8, WM 30 sn satırı*) |
+| 4 | **Tepe yük** (kaynak ve akış işi) | Kartın tepesi 120.000 olay/s | Üretici istenen hıza ulaşamıyor; Spark'ta mikro-yığın süresi > tetik aralığı, Kafka lag büyür | Paralel üreticiler, 48 bölüm, bölüm sayısı kadar yürütücü çekirdeği (*denendi: 11.3*) |
+| 5 | **Kafka saklama süresi** | Akış işi 7 günden uzun kapalı kalır | Yeniden başlarken `failOnDataLoss` hatası (biz açık tuttuk; kapalı olsaydı **sessizce** atlardı) | Saklamayı en uzun duruştan uzun tut + Kafka → S3 arşivi |
+| 6 | **Sıcak bölüm / az kardinaliteli anahtar** | `bolge` ile gruplama/bölümleme | Spark UI'da görev süresi Max ≫ Median; en dolu ÷ ortalama {{bolge_en_dolu_bolum_ort_orani|2}} | Tuzlama (Bölüm 6) ya da sensor_id ile ön-toplama |
+| 7 | **Durum (state) büyümesi** | Uzun watermark × çok sensör × kayan pencere (her olay 10 pencereye girer) | Mikro-yığın süresi ve bellek artar, sonunda OOM | RocksDB state store, pencere/adım oranını küçültmek, watermark'ı ölçerek seçmek |
+| 8 | **Broadcast edilen boyut tablosu büyür** | Sensör sayısı 200'den milyonlara çıkar | Yürütücüde OOM ya da broadcast zaman aşımı | Eşiği (10 MB) aşınca sort-merge; ya da boyut tablosunu önce süzmek |
+| 9 | **Monoton shard anahtarı** (MongoDB) | `tarih`/`ObjectId` ile parçalama | Tek parça %100 yazma alır | Hashed `sensor_id` ya da bileşik anahtar |
+| 10 | **Saat kayması** | Sensör saati ileri/geri | Olay "gelecekten" gelir → watermark sıçrar, gerçek olaylar geç sayılır | Kafka zamanına göre makul olmayan olay zamanlarını karantinaya al |
+
+## 11.1 Deney: akış çalışırken Kafka düğümü 40 sn ölüyor
+
+{{dosya:kanit/kirilma-deneyi-kafka.txt}}
+
+Kafka düşükken üretici kendi belleğinde tamponladı ve yeniden denedi; broker 40 sn içinde geri geldiği için (üreticinin `message.timeout.ms` = 300 s sınırının altında) olaylar kaybolmadı. Akış işi bağlantı uyarıları verdi, broker gelince checkpoint'teki ofsetten devam etti. Kayıp ölçümü yukarıda (`kirilma_kafka_sayima_girmeyen` = {{kirilma_kafka_sayima_girmeyen|n}}). **Gerçek sistemde ne olurdu?** RF=1 iken broker'ın *diski* giderse yazılmış ama tüketilmemiş olaylar kalıcı olarak kaybolur; üretici süreci de broker gelmeden çökerse tampondaki olaylar gider. Üretimde 3 broker, RF=3, `min.insync.replicas=2`.
+
+## 11.2 Deney: toplu yazma sırasında S3 duruyor
+
+{{dosya:kanit/kirilma-deneyi-s3.txt}}
+
+**Ne gördük:** S3 kapalıyken Spark işi **hata vermedi, asılı kaldı**: S3A istemcisi bağlantıyı arka planda yeniden deniyor; ekranda ne hata ne ilerleme var. S3 geri gelince iş kaldığı yerden devam edip bitti ve tablo tutarlı okundu (Delta commit'i yalnızca bütün dosyalar yazıldıktan sonra atılıyor). **Neye bakınca görürüz:** yalnızca iş süresinin uzamasından — bu yüzden tehlikeli. **Gerçek sistemde:** iş için süre sınırı ve "beklenenden uzun süren iş" alarmı, S3A yeniden deneme/zaman aşımı ayarlarının (`fs.s3a.attempts.maximum`, `fs.s3a.connection.timeout`) bilinçli seçilmesi, çok AZ'li nesne deposu.
+
+## 11.3 Deney: tepe yük
+
+Akış işi açıkken üretici sırayla 50, 2.000 ve 6.000 olay/s'ye zorlandı (her biri 60 s; tetik aralığı 10 s):
+
+| İstenen hız | Üreticinin ulaştığı | Spark'ın en yüksek işleme hızı | En uzun mikro-yığın |
+|---|---|---|---|
+| 50 olay/s | {{tepe_50_uretici_gercek_hiz|n}} olay/s | {{tepe_50_spark_isleme_hizi_en_yuksek|n}} olay/s | {{tepe_50_yigin_suresi_en_uzun|1}} s |
+| 2.000 olay/s | {{tepe_2000_uretici_gercek_hiz|n}} olay/s | {{tepe_2000_spark_isleme_hizi_en_yuksek|n}} olay/s | {{tepe_2000_yigin_suresi_en_uzun|1}} s |
+| 6.000 olay/s | {{tepe_6000_uretici_gercek_hiz|n}} olay/s | {{tepe_6000_spark_isleme_hizi_en_yuksek|n}} olay/s | {{tepe_6000_yigin_suresi_en_uzun|1}} s |
+
+İlk kırılan halka **kaynak**: tek Python üretici süreci 6.000 olay/s isteneni {{tepe_6000_uretici_gercek_hiz|n}} olay/s ile karşılayabildi. Spark bu yükte mikro-yığınları 10 s'lik tetikten kısa sürede bitiriyor, yani henüz geride kalmıyor; ama işleme hızı ≈ {{tepe_6000_spark_isleme_hizi_en_yuksek|n}} olay/s'de, kartın tepe yükünün ({{tepe_hiz|n}} olay/s) yaklaşık {{=tepe_hiz/tepe_6000_spark_isleme_hizi_en_yuksek|0}}'da biri. Tepe yükte bu iş tetik süresini aşar, gecikme her yığında büyür, Kafka'da işlenmemiş olay birikir ve sonunda 120 s'lik uyarı sınırı kaçar. Düşük yükte bile yığın ~{{tepe_50_yigin_suresi_en_uzun|0}} s sürüyor: bu, S3'e checkpoint ve Delta commit yazmanın sabit maliyeti — uyarı gecikmesinin alt sınırı. **Gerçek sistemde:** çok sayıda paralel üretici/ağ geçidi, 48 bölüm ve en az o kadar yürütücü çekirdeği; durum deposu için RocksDB; tüketici gecikmesi (Kafka lag) için alarm.
+
+{{dosya:kanit/kirilma-deneyi-tepe.txt}}
+
+# 12. Yapay zekâ kullanım beyanı (Z12)
+
+| Araç | Hangi adımda | Ne kadar | Bizim yaptığımız |
+|---|---|---|---|
+| Claude (Anthropic) — Claude Code | Adım 6–14 betikleri (`is/`, `analiz/`, `deneyler/`, `calistir.sh`), README, bu raporun ilk taslağı | Kodun büyük kısmı ve rapor metninin ilk hâli | ‹Doldurun: hangi kararları kendiniz tartıştınız, hangi kodu okuyup değiştirdiniz, ölçümleri kimin bilgisayarında yeniden aldınız› |
+| ‹başka araç› | | | |
+
+Rapordaki bütün sayılar `kanit/olcumler.csv`'den otomatik dolduruldu (`analiz/rapor_uret.py`); hiçbir sayı elle yazılmadı. Ölçümleri grubun bilgisayarında `./calistir.sh hepsi` ile yeniden aldık ‹tarih, kimin bilgisayarı›.
+
+# 13. Katkı beyanı
+
+| Üye | Birincil sorumluluk | Yaptığı işler | Onay |
+|---|---|---|---|
+| ‹Ad Soyad› | Depolama ve toplu hat (Z2, Z4, Z5, Z7) | | ‹imza› |
+| ‹Ad Soyad› | Akış hattı ve servis (Z3, Z6, Z8, Z9) | | ‹imza› |
+| ‹Ad Soyad› | Veri kalitesi, bulgular ve rapor (Z1, Z10, Z11) | | ‹imza› |
+
+Z0 ve Z11 birlikte yazıldı.
+
+# Ekler
+
+## Ek A · Ortam kanıtı
+
+![Ek A · dogrula.sh --tam](../kanit/ortam.png)
+
+## Ek B · Veri sözlüğü
+
+{{metin:kanit/veri_sozlugu.md}}
+
+## Ek C · Bütün ölçümler
+
+`kanit/olcumler.csv` (ölçüm adı, değer, birim, tekrar sayısı, açıklama).

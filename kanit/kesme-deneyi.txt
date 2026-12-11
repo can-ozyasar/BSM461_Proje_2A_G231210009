@@ -1,0 +1,23 @@
+=== delta: ilk tam sürüm yazılıyor ===
+YAZMA BAŞLADI delta 12:43:01
+YAZMA BİTTİ delta 12:43:38
+OKUMA SONUCU delta: 3.000.000 satır
+=== delta: üzerine yazma başlıyor, 25 s sonra süreç öldürülecek ===
+15:44:36 yazma SÜRERKEN süreç öldürüldü
+YAZMA BAŞLADI delta 12:44:22
+=== delta: kesmeden sonra okuma ===
+OKUMA SONUCU delta: 3.000.000 satır
+
+=== parquet: ilk tam sürüm yazılıyor ===
+YAZMA BAŞLADI parquet 12:45:13
+YAZMA BİTTİ parquet 12:45:55
+OKUMA SONUCU parquet: 3.000.000 satır
+=== parquet: üzerine yazma başlıyor, 25 s sonra süreç öldürülecek ===
+YAZMA BAŞLADI parquet 12:46:33
+15:46:48 yazma SÜRERKEN süreç öldürüldü
+=== parquet: kesmeden sonra okuma ===
+OKUMA SONUCU parquet: 3.000.000 satır
+
+Delta günlüğü:
+iot_kesme/ altında 66 nesne; 1 commit dosyası
+kesme_parquet/ altında 65 nesne

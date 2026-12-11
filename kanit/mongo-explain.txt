@@ -1,0 +1,2 @@
+indeksli: LIMIT → FETCH → IXSCAN
+indekssiz: SORT → COLLSCAN

@@ -1,0 +1,2 @@
+Bulgu: bütün bölgelerde sıcaklık saat 15:00 civarında en yüksek, 03:00 civarında en düşük; günlük salınım her bölgede ≈ 8.0 °C. En sıcak bölge Güneydoğu (31.5 °C), en serin Doğu Anadolu (12.1 °C).
+Bulgu: anomalilerin %34'i TX-200 modelinde ve en yoğun saat 14:00 (524 olay). 15 sensör ortancadan %10'dan fazla veri kaybediyor; en kötüsü sensor-117 (%30.6).

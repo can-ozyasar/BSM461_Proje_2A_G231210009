@@ -1,0 +1,1 @@
+Anomalilerin %34'i TX-200 modelinde ve en yoğun saat 14:00 (524 olay). 15 sensör ortancadan %10'dan fazla veri kaybediyor; en kötüsü sensor-117 (%30.6).

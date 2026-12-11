@@ -1,0 +1,3 @@
+2	2026-12-10 12:42:31	UPDATE	{'numDeletionVectorsUpdated': '0', 'numAddedFiles': '14', 'executionTimeMs': '23048', 'numDeletionVectorsRemoved': '0', 'numUpdatedRows': '216', 'numRemovedFiles': '14', 'rewriteTimeMs': '13501', 'numRemovedBytes': '30460966', 'scanTimeMs': '9545', 'numCopiedRows': '2992612', 'numDeletionVectorsAdded': '0', 'numAddedChangeFiles': '0', 'numAddedBytes': '39132821'}
+1	2026-12-10 12:42:06	WRITE	{'numOutputRows': '0', 'numOutputBytes': '0', 'numFiles': '0'}
+0	2026-12-10 12:39:55	WRITE	{'numOutputRows': '2992828', 'numOutputBytes': '30460966', 'numFiles': '14'}
